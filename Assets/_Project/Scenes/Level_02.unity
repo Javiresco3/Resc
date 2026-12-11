@@ -1645,8 +1645,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   baseHealth: {fileID: 897535980}
   waveManager: {fileID: 1062535788}
+  levelNumber: 2
   mainMenuSceneName: MainMenu
-  nextLevelSceneName: 
+  nextLevelSceneName: Level_03
   pauseOnGameEnd: 1
 --- !u!4 &106638668
 Transform:
