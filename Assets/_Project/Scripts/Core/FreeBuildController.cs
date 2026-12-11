@@ -71,6 +71,12 @@ public class FreeBuildController : MonoBehaviour
             return;
         }
 
+        if (ActiveAbilityManager.Instance != null && ActiveAbilityManager.Instance.IsBlockingPointerInput)
+        {
+            SetIndicatorVisible(false);
+            return;
+        }
+
         Mouse mouse = Mouse.current;
         if (mouse == null)
         {

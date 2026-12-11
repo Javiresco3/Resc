@@ -43,6 +43,7 @@ public class ActiveAbilityManager : MonoBehaviour
     private AbilityType targetingAbility = AbilityType.None;
     private float iceNovaTimer = 0f;
     private float firestormTimer = 0f;
+    private int lastConsumedInputFrame = -1;
 
     private GameObject indicatorInstance;
     private SpriteRenderer indicatorRenderer;
@@ -123,6 +124,7 @@ public class ActiveAbilityManager : MonoBehaviour
     public bool IsIceNovaUnlocked => iceNovaUnlocked;
     public bool IsFirestormUnlocked => firestormUnlocked;
     public bool IsTargeting => targetingAbility != AbilityType.None;
+    public bool IsBlockingPointerInput => targetingAbility != AbilityType.None || lastConsumedInputFrame == Time.frameCount;
     public AbilityType CurrentTargeting => targetingAbility;
 
     public bool IsAbilityReady(AbilityType ability)
@@ -248,6 +250,7 @@ public class ActiveAbilityManager : MonoBehaviour
 
         if (mouse.rightButton.wasPressedThisFrame)
         {
+            lastConsumedInputFrame = Time.frameCount;
             CancelTargeting();
             return;
         }
@@ -293,6 +296,7 @@ public class ActiveAbilityManager : MonoBehaviour
             OnCooldownUpdated?.Invoke(AbilityType.Firestorm, firestormTimer, firestormCooldown);
         }
 
+        lastConsumedInputFrame = Time.frameCount;
         OnAbilityCast?.Invoke(ability);
         CancelTargeting();
 

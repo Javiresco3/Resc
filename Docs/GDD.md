@@ -215,10 +215,13 @@ Todos los paquetes gráficos seleccionados comparten la misma cuadrícula base d
 * Proyectiles diferenciados por rol (`Projectile_Magic`, `Projectile_Fast` y `Projectile_Heavy`) que persiguen dinámicamente la posición del objetivo fijado hasta impactar.
 * Barras de vida flotantes por enemigo con actualización instantánea al recibir cada golpe.
 * Textos flotantes en espacio de mundo (`FloatingText` / `GameFeelManager`):** Retroalimentación textual ascendente con desvanecimiento suave al abatir enemigos (`+5`, `+4`, `+15`), al canalizar secuencias rúnicas (`+8 Recursos`) sobre el Monolito y al subir de nivel una torre (`¡Nivel 2!`, `¡Nivel 3!`).
+* Ciclos de caminata animados (`Animator` + `AnimatorController` en bucle) en los tres prefabs de tropas humanas (`Enemy_Human_Basic`, `Enemy_Human_Fast` y `Enemy_Human_Tank`), con velocidad de reproducción escalada según la rapidez de cada unidad y pivote unificado en `Bottom`.
+* Indicador circular de área en tiempo real (`AbilityTargetIndicator`) y explosión de área congelante (`VFX_IceNova`) al apuntar y lanzar habilidades activas sobre el mapa.
 
 ### Iluminación
 
 Iluminación plana 2D (URP 2D) para garantizar máxima claridad visual en todo el mapa sin zonas oscuras que oculten enemigos o casillas.
+Feedback de estados alterados y habilidades activas: La *Nova de Hielo* tiñe de azul celeste a los enemigos ralentizados mientras dura el efecto (`EnemyMovement.ApplySlow`), y el HUD muestra enfriamiento radial (`Radial 360`), contador en segundos y resaltado al apuntar (`ActiveAbilityUI`).
 
 ### Cámara
 
@@ -289,6 +292,8 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 | `FloatingText.cs` | Animación ascendente y desvanecimiento progresivo de textos informativos en espacio de mundo (*World Space*). |
 | `GameFeelManager.cs` | Orquestador desacoplado de partículas de invocación y textos flotantes suscrito a eventos de construcción, mejora y runas. |
 | `LevelIntroUI.cs` | Controlador del panel modal de introducción por nivel con pausa inicial, textos narrativos configurables por escena y resumen de controles. |
+| `ActiveAbilityManager.cs` | Gestor de habilidades activas (`Nova de Hielo` y `Tormenta Ígnea`) con desbloqueo progresivo por nivel, apuntado en área, *cooldowns* y detección sin asignaciones de memoria. |
+| `ActiveAbilityUI.cs` | Controlador visual de las ranuras de habilidades activas en el HUD con estado bloqueado, enfriamiento radial y resaltado de apuntado. |
 
 ### Modificaciones y adaptaciones
 
@@ -326,11 +331,13 @@ No se requiere persistencia en disco entre sesiones para el prototipo actual; el
 ### Problemas técnicos y soluciones
 
 * **Oclusión bidireccional entre torres y enemigos (Y-Sorting):** Al usar una capa fija superior para las torres, los enemigos que pasaban por debajo quedaban ocultos tras la base de la torre. Se solucionó configurando `Transparency Sort Mode: Custom Axis (0, 1, 0)` en el asset `Renderer2D` de URP e igualando el `Order in Layer` (`2`) en la capa `Gameplay` para torres, enemigos y el Monolito.
-
 * **Superposición de renderizado entre escenario y personajes:** Los enemigos quedaban ocultos bajo las baldosas del camino; se resolvió definiendo las capas de ordenación `Default` (terreno) y `Gameplay` (entidades dinámicas) y forzando `Z = 0` en el punto de aparición.
 * **Deformación del componente Slider en barras de vida y temporizadores:** Unity aplica por defecto una textura redondeada (`UISprite`) y márgenes internos pensados para un tirador (*Handle*); se resolvió eliminando el tirador, reseteando los márgenes de `Fill Area` a `0` y trabajando con rangos directos.
 * **Obsolescencia de `OverlapCircleNonAlloc`:** En Unity 6 el método emite advertencia de obsolescencia; se migró a `Physics2D.OverlapCircle` con `ContactFilter2D` manteniendo cero asignaciones de memoria.
 * **Bloqueo de lectura de ratón y alineación de cuadrícula:** En Unity 6 el nuevo paquete de entrada bloqueaba `Input.mousePosition`; se habilitó `Active Input Handling: Both` y se implementó redondeo por coordenadas (`SnapToGrid`) alineado con las baldosas del mapa (`Edit -> Snap All Axes`).
+* **Desalineación de animaciones al usar pivotes distintos:** Al crear los clips de caminata de `Enemy_Human_Fast` y `Enemy_Human_Tank` con el pivote en `Center`, las tropas quedaban hundidas respecto al sendero. Se corrigió cambiando el pivote de los fotogramas a `Bottom` en el *Sprite Editor* sin rehacer los clips y reajustando el `Offset Y` del `CircleCollider2D` y la altura de su barra de vida.
+* **Desincronización del 5º hueco de runas entre niveles:** Al ampliar `Panel_RuneForge` a 5 casillas en el Prefab `MainCanvas`, el Nivel 1 mostraba el quinto cuadrado vacío hasta guardar y aplicar correctamente los *overrides* en el Prefab para que `RuneForgeUI` ocultara automáticamente las casillas sobrantes (`i < sequence.Length`).
+* **Lectura de entrada heredada en la Forja de Runas:** Se detectó que `RuneForgeManager.cs` seguía empleando `Input.GetKeyDown`; se migró a `UnityEngine.InputSystem.Keyboard.current` para cumplir con Unity 6 y `AGENTES.md`.
 
 ### Errores conocidos
 
@@ -487,6 +494,23 @@ Ningún error bloqueante conocido en la versión actual.
   * Incorporación de textos narrativos de desenlace en `Panel_Victory` y `Panel_Defeat` y actualización del Prefab `MainCanvas`.
 * **Problemas surgidos:** Los tramos inferiores del camino quedaban parcialmente tapados por la barra inferior de selección de torres; se resolvió alejando ligeramente el zoom ortográfico de la cámara y desplazando su eje Y sin necesidad de modificar el mapa ni los waypoints.
 * **Decisiones de diseño:** Se unifica la introducción narrativa y la guía rápida de controles en un único panel modal previo a la primera oleada configurable por escena, evitando tutoriales intrusivos paso a paso.
+
+### 2026-12-11
+
+* **Qué se ha hecho:**
+  * Implementación de animaciones de caminata en bucle (`Animator` + clips en `Assets/_Project/Animations/Enemies/`) para los tres prefabs de tropas humanas (`Enemy_Human_Basic`, `Enemy_Human_Fast` y `Enemy_Human_Tank`), ajustando su `Speed` según la velocidad de desplazamiento y unificando el pivote en `Bottom`.
+  * Incorporación de transición secuencial entre escenas (`nextLevelSceneName` y `Btn_VictoryNext`) en `GameManager.cs` y `GameEndUI.cs`, y creación de la escena `Level_02` registrada en *Build Profiles* con dos rutas independientes (`WaypointPath_North` y `WaypointPath_South`) y 5 oleadas simultáneas.
+  * Ampliación de `WaveManager.cs` con `overridePath` opcional por `EnemyGroup` para lanzar enemigos por múltiples caminos manteniendo retrocompatibilidad con el Nivel 1.
+  * Ampliación de `EnemyMovement.cs` con ralentización temporal (`ApplySlow`) y tinte visual de congelación.
+  * Migración de `RuneForgeManager.cs` al *New Input System* (`Keyboard.current`) y ampliación de la Forja de Runas a 5 teclas en `Level_02` (añadiendo la 5ª casilla al Prefab `MainCanvas` con ocultado automático en `Level_01` mediante `RuneForgeUI`).
+  * Implementación de `ActiveAbilityManager.cs`, `ActiveAbilityUI.cs`, `AbilityTargetIndicator` y `VFX_IceNova` (`Nova de Hielo` en tecla `1` y `Tormenta Ígnea` en tecla `2`), integrando `Panel_Abilities` en la esquina inferior derecha del HUD (ambas bloqueadas en Nivel 1 y `Nova de Hielo` desbloqueada en Nivel 2).
+* **Problemas surgidos:**
+  * Al arrastrar fotogramas directamente sobre un Prefab enemigo se sobrescribieron componentes; se restauró el Prefab y se adoptó el flujo limpio de generar el `AnimatorController` fuera del Prefab y asignarlo después.
+  * `Enemy_Human_Fast` y `Enemy_Human_Tank` tenían el pivote de sus fotogramas en `Center`; se corrigió a `Bottom` en el *Sprite Editor*.
+  * Las opciones de relleno radial (`Image Type: Filled`) no aparecían en `Img_Cooldown` hasta asignar un sprite base en `Source Image`, y el 5º hueco de runas permanecía visible en Nivel 1 hasta guardar correctamente los cambios en el Prefab `MainCanvas`.
+* **Decisiones de diseño:**
+  * Se dejan los acabados decorativos de mapas, el cambio visual de enemigos por nivel y las animaciones de muerte para la fase final de pulido, priorizando cerrar primero la estructura jugable y mecánicas de los tres niveles.
+  * Se mantiene visible el panel de habilidades bloqueadas desde el Nivel 1 para anticipar la progresión al jugador y reutilizar el mismo Prefab `MainCanvas` en todas las escenas.
 
 ### AAAA-MM-DD
 

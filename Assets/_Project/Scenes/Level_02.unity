@@ -8876,7 +8876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c95902103ea6cc14cb8a986800cef3b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EconomyManager
-  startingGold: 80
+  startingGold: 100
 --- !u!4 &538625080
 Transform:
   m_ObjectHideFlags: 0
@@ -18790,10 +18790,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be3ed59e65ea9ad45b9edd421a5fc05a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RuneForgeManager
-  sequenceLength: 4
-  sequenceTimeLimit: 5.5
+  sequenceLength: 5
+  sequenceTimeLimit: 6
   lockoutDuration: 2.5
-  resourceReward: 8
+  resourceReward: 12
 --- !u!4 &1036755748
 Transform:
   m_ObjectHideFlags: 0
@@ -19254,61 +19254,93 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
   waves:
-  - waveName: Oleada 1
+  - waveName: 'Oleada 1: Vanguardia Dividida'
+    enemyGroups:
+    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+      count: 4
+      spawnInterval: 1.4
+      delayBeforeGroup: 0
+      overridePath: {fileID: 752273225}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+      count: 3
+      spawnInterval: 1.6
+      delayBeforeGroup: 2.5
+      overridePath: {fileID: 1644090955}
+  - waveName: "Oleada 2: Incursi\xF3n Veloz"
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
       count: 5
-      spawnInterval: 1.8
+      spawnInterval: 1.2
       delayBeforeGroup: 0
-      overridePath: {fileID: 0}
-  - waveName: Oleada 2
-    enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
-      count: 6
-      spawnInterval: 1.3
-      delayBeforeGroup: 0
-      overridePath: {fileID: 0}
+      overridePath: {fileID: 752273225}
     - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
       count: 5
-      spawnInterval: 1.5
-      delayBeforeGroup: 2
-      overridePath: {fileID: 0}
-  - waveName: Oleada 3
+      spawnInterval: 0.85
+      delayBeforeGroup: 1.5
+      overridePath: {fileID: 1644090955}
+  - waveName: 'Oleada 3: Asalto Acorazado'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
       count: 2
-      spawnInterval: 4
+      spawnInterval: 3.2
       delayBeforeGroup: 0
-      overridePath: {fileID: 0}
+      overridePath: {fileID: 752273225}
     - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
       count: 6
       spawnInterval: 1.1
-      delayBeforeGroup: 8.5
-      overridePath: {fileID: 0}
+      delayBeforeGroup: 1
+      overridePath: {fileID: 1644090955}
     - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+      count: 4
+      spawnInterval: 0.9
+      delayBeforeGroup: 5
+      overridePath: {fileID: 752273225}
+  - waveName: 'Oleada 4: Pinza del Reino'
+    enemyGroups:
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+      count: 3
+      spawnInterval: 2.8
+      delayBeforeGroup: 0
+      overridePath: {fileID: 752273225}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+      count: 2
+      spawnInterval: 3
+      delayBeforeGroup: 1.5
+      overridePath: {fileID: 1644090955}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+      count: 6
+      spawnInterval: 0.75
+      delayBeforeGroup: 3.5
+      overridePath: {fileID: 1644090955}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
       count: 5
       spawnInterval: 1
-      delayBeforeGroup: 13.5
-      overridePath: {fileID: 0}
-  - waveName: Oleada 4
+      delayBeforeGroup: 4
+      overridePath: {fileID: 752273225}
+  - waveName: 'Oleada 5: Ofensiva Final'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
       count: 4
-      spawnInterval: 3.5
+      spawnInterval: 2.5
       delayBeforeGroup: 0
-      overridePath: {fileID: 0}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
-      count: 8
-      spawnInterval: 1
-      delayBeforeGroup: 8
-      overridePath: {fileID: 0}
+      overridePath: {fileID: 752273225}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+      count: 3
+      spawnInterval: 2.8
+      delayBeforeGroup: 1
+      overridePath: {fileID: 1644090955}
     - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
       count: 8
-      spawnInterval: 0.5
-      delayBeforeGroup: 13
-      overridePath: {fileID: 0}
-  timeBetweenWaves: 4
-  waypointPath: {fileID: 1644090955}
+      spawnInterval: 0.65
+      delayBeforeGroup: 3
+      overridePath: {fileID: 752273225}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+      count: 8
+      spawnInterval: 0.85
+      delayBeforeGroup: 2.5
+      overridePath: {fileID: 1644090955}
+  timeBetweenWaves: 5
+  waypointPath: {fileID: 752273225}
   enemiesContainer: {fileID: 0}
 --- !u!4 &1062535789
 Transform:
@@ -37142,6 +37174,69 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &2087539380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2087539382}
+  - component: {fileID: 2087539381}
+  m_Layer: 0
+  m_Name: ActiveAbilityManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2087539381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087539380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc44b5208da72d24ca637b25fa3b43e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveAbilityManager
+  iceNovaUnlocked: 1
+  iceNovaCooldown: 18
+  iceNovaRadius: 2.2
+  iceNovaSlowMultiplier: 0.4
+  iceNovaSlowDuration: 4.5
+  iceNovaDamage: 1
+  iceNovaVfxPrefab: {fileID: 889379708352167026, guid: 69e8fa0178a2b5241bc99c3c5e628138, type: 3}
+  firestormUnlocked: 0
+  firestormCooldown: 28
+  firestormRadius: 2.5
+  firestormDamage: 6
+  firestormVfxPrefab: {fileID: 0}
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  targetIndicatorPrefab: {fileID: 7830698459819822636, guid: 9297b7aa3b35b4448be721f6efb14873, type: 3}
+  iceTargetColor: {r: 0.35, g: 0.85, b: 1, a: 0.35}
+  fireTargetColor: {r: 1, g: 0.4, b: 0.15, a: 0.35}
+  mainCamera: {fileID: 0}
+--- !u!4 &2087539382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087539380}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.3168, y: 4.78004, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2109346422
 GameObject:
   m_ObjectHideFlags: 0
@@ -37888,6 +37983,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 671669123068050422, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671669123068050422, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671669123068050422, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 671669123068050422, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 890922828097870669, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: economyManager
       value: 
@@ -37900,6 +38011,22 @@ PrefabInstance:
       propertyPath: waveManager
       value: 
       objectReference: {fileID: 1062535788}
+    - target: {fileID: 2399633256866412653, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399633256866412653, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399633256866412653, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399633256866412653, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2411377238055273775, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: baseHealth
       value: 
@@ -37928,6 +38055,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4216525645033920077, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4216525645033920077, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4216525645033920077, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4216525645033920077, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4274446950621818018, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: abilityManager
+      value: 
+      objectReference: {fileID: 2087539381}
     - target: {fileID: 4405859027496471108, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -38033,6 +38180,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5262845678954251088, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262845678954251088, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262845678954251088, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5262845678954251088, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: buildManager
       value: 
@@ -38088,6 +38251,26 @@ PrefabInstance:
     - target: {fileID: 7067190299926502309, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7154676828459931313, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7154676828459931313, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5857512479152156505, guid: e1bbc5d9f2022b04cb0906cae3e4fd6f, type: 3}
+    - target: {fileID: 7154676828459931313, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7154676828459931313, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7154676828459931313, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7495922541016971366, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: economyManager
@@ -38193,6 +38376,30 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 106638667}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8909894063535127306, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: runeForgeManager
       value: 
@@ -38227,3 +38434,4 @@ SceneRoots:
   - {fileID: 408056183}
   - {fileID: 34609128}
   - {fileID: 932156072}
+  - {fileID: 2087539382}
