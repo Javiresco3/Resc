@@ -13,11 +13,14 @@ public class WaveManager : MonoBehaviour
         [SerializeField] private int count = 3;
         [SerializeField] private float spawnInterval = 1.2f;
         [SerializeField] private float delayBeforeGroup = 0f;
+        [Tooltip("Opcional: si se deja vacío, usa el WaypointPath por defecto del WaveManager.")]
+        [SerializeField] private WaypointPath overridePath;
 
         public EnemyMovement EnemyPrefab => enemyPrefab;
         public int Count => count;
         public float SpawnInterval => spawnInterval;
         public float DelayBeforeGroup => delayBeforeGroup;
+        public WaypointPath OverridePath => overridePath;
     }
 
     [System.Serializable]
@@ -100,6 +103,16 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    public int CurrentWaveIndex => currentWaveIndex;
+    public int TotalWaves => waves != null ? waves.Length : 0;
+    public WaveState CurrentState => currentState;
+
+    public void OnEnemyDefeated()
+    {
+        activeEnemies = Mathf.Max(0, activeEnemies - 1);
+        CheckWaveCompletion();
+    }
+
     private void StartNextWave()
     {
         if (currentWaveIndex >= waves.Length)
@@ -147,9 +160,11 @@ public class WaveManager : MonoBehaviour
             yield return new WaitForSeconds(group.DelayBeforeGroup);
         }
 
+        WaypointPath selectedPath = group.OverridePath != null ? group.OverridePath : waypointPath;
+
         for (int i = 0; i < group.Count; i++)
         {
-            SpawnEnemy(group.EnemyPrefab);
+            SpawnEnemy(group.EnemyPrefab, selectedPath);
 
             if (i < group.Count - 1)
             {
@@ -166,14 +181,14 @@ public class WaveManager : MonoBehaviour
         }
     }
 
-    private void SpawnEnemy(EnemyMovement prefab)
+    private void SpawnEnemy(EnemyMovement prefab, WaypointPath pathToUse)
     {
-        if (prefab == null || waypointPath == null)
+        if (prefab == null || pathToUse == null)
         {
             return;
         }
 
-        Transform firstWaypoint = waypointPath.GetWaypoint(0);
+        Transform firstWaypoint = pathToUse.GetWaypoint(0);
         if (firstWaypoint == null)
         {
             return;
@@ -181,14 +196,8 @@ public class WaveManager : MonoBehaviour
 
         Vector3 spawnPos = new Vector3(firstWaypoint.position.x, firstWaypoint.position.y, 0f);
         EnemyMovement newEnemy = Instantiate(prefab, spawnPos, Quaternion.identity, enemiesContainer);
-        newEnemy.SetPath(waypointPath);
+        newEnemy.SetPath(pathToUse);
         activeEnemies++;
-    }
-
-    public void OnEnemyDefeated()
-    {
-        activeEnemies = Mathf.Max(0, activeEnemies - 1);
-        CheckWaveCompletion();
     }
 
     private void CheckWaveCompletion()
@@ -209,8 +218,4 @@ public class WaveManager : MonoBehaviour
             }
         }
     }
-
-    public int CurrentWaveIndex => currentWaveIndex;
-    public int TotalWaves => waves != null ? waves.Length : 0;
-    public WaveState CurrentState => currentState;
 }

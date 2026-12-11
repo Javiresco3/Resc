@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Configuración de Escenas y Fin")]
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private string nextLevelSceneName = "";
     [SerializeField] private bool pauseOnGameEnd = true;
 
     private GameState currentState = GameState.Playing;
@@ -99,6 +100,7 @@ public class GameManager : MonoBehaviour
     public GameState CurrentState => currentState;
     public bool IsPaused => currentState == GameState.Paused;
     public bool IsGameOver => currentState != GameState.Playing;
+    public bool HasNextLevel => !string.IsNullOrEmpty(nextLevelSceneName);
 
     public void BeginIntro()
     {
@@ -196,6 +198,17 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadNextLevel()
+    {
+        if (!HasNextLevel)
+        {
+            return;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nextLevelSceneName);
     }
 
     public void LoadMainMenu()

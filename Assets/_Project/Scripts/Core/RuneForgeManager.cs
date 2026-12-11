@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RuneForgeManager : MonoBehaviour
 {
@@ -78,6 +79,28 @@ public class RuneForgeManager : MonoBehaviour
         }
     }
 
+    public RuneType[] CurrentSequence => currentSequence;
+    public int CurrentStepIndex => currentStepIndex;
+    public bool IsLocked => isLocked;
+    public int ResourceReward => resourceReward;
+
+    public static string GetKeyLabel(RuneType rune)
+    {
+        switch (rune)
+        {
+            case RuneType.Fire:
+                return "Q";
+            case RuneType.Ice:
+                return "W";
+            case RuneType.Nature:
+                return "E";
+            case RuneType.Arcane:
+                return "R";
+            default:
+                return "?";
+        }
+    }
+
     private void UpdateLockoutTimer()
     {
         timer -= Time.deltaTime;
@@ -109,19 +132,25 @@ public class RuneForgeManager : MonoBehaviour
 
     private void HandleRuneInput()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            return;
+        }
+
+        if (keyboard.qKey.wasPressedThisFrame)
         {
             ProcessRunePress(RuneType.Fire);
         }
-        else if (Input.GetKeyDown(KeyCode.W))
+        else if (keyboard.wKey.wasPressedThisFrame)
         {
             ProcessRunePress(RuneType.Ice);
         }
-        else if (Input.GetKeyDown(KeyCode.E))
+        else if (keyboard.eKey.wasPressedThisFrame)
         {
             ProcessRunePress(RuneType.Nature);
         }
-        else if (Input.GetKeyDown(KeyCode.R))
+        else if (keyboard.rKey.wasPressedThisFrame)
         {
             ProcessRunePress(RuneType.Arcane);
         }
@@ -189,26 +218,4 @@ public class RuneForgeManager : MonoBehaviour
         OnSequenceUpdated?.Invoke(currentSequence, currentStepIndex);
         OnTimerUpdated?.Invoke(timer, sequenceTimeLimit, false);
     }
-
-    public static string GetKeyLabel(RuneType rune)
-    {
-        switch (rune)
-        {
-            case RuneType.Fire:
-                return "Q";
-            case RuneType.Ice:
-                return "W";
-            case RuneType.Nature:
-                return "E";
-            case RuneType.Arcane:
-                return "R";
-            default:
-                return "?";
-        }
-    }
-
-    public RuneType[] CurrentSequence => currentSequence;
-    public int CurrentStepIndex => currentStepIndex;
-    public bool IsLocked => isLocked;
-    public int ResourceReward => resourceReward;
 }

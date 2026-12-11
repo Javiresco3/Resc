@@ -8,6 +8,7 @@ public class GameEndUI : MonoBehaviour
     [SerializeField] private GameObject defeatPanel;
 
     [Header("Botones de Victoria")]
+    [SerializeField] private Button victoryNextLevelButton;
     [SerializeField] private Button victoryRestartButton;
     [SerializeField] private Button victoryMenuButton;
 
@@ -30,6 +31,11 @@ public class GameEndUI : MonoBehaviour
         if (defeatPanel != null)
         {
             defeatPanel.SetActive(false);
+        }
+
+        if (victoryNextLevelButton != null)
+        {
+            victoryNextLevelButton.onClick.AddListener(HandleNextLevelClicked);
         }
 
         if (victoryRestartButton != null)
@@ -66,6 +72,11 @@ public class GameEndUI : MonoBehaviour
     private void OnDestroy()
     {
         UnsubscribeFromEvents();
+
+        if (victoryNextLevelButton != null)
+        {
+            victoryNextLevelButton.onClick.RemoveListener(HandleNextLevelClicked);
+        }
 
         if (victoryRestartButton != null)
         {
@@ -119,6 +130,12 @@ public class GameEndUI : MonoBehaviour
             defeatPanel.SetActive(false);
         }
 
+        if (victoryNextLevelButton != null)
+        {
+            bool hasNext = gameManager != null && gameManager.HasNextLevel;
+            victoryNextLevelButton.gameObject.SetActive(hasNext);
+        }
+
         if (victoryPanel != null)
         {
             victoryPanel.SetActive(true);
@@ -135,6 +152,18 @@ public class GameEndUI : MonoBehaviour
         if (defeatPanel != null)
         {
             defeatPanel.SetActive(true);
+        }
+    }
+
+    private void HandleNextLevelClicked()
+    {
+        if (gameManager != null)
+        {
+            gameManager.LoadNextLevel();
+        }
+        else if (GameManager.Instance != null)
+        {
+            GameManager.Instance.LoadNextLevel();
         }
     }
 

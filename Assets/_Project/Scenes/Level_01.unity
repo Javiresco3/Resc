@@ -1338,6 +1338,7 @@ MonoBehaviour:
   baseHealth: {fileID: 897535980}
   waveManager: {fileID: 1062535788}
   mainMenuSceneName: MainMenu
+  nextLevelSceneName: Level_02
   pauseOnGameEnd: 1
 --- !u!4 &106638668
 Transform:
