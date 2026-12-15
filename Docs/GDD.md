@@ -163,6 +163,10 @@ La interfaz de partida (`MainCanvas`, escalada a `1920x1080` mediante *Scale Wit
 * **Panel Superior-Medio Derecho (`Panel_RuneForge`):** Situado en el lateral derecho justo debajo del contador de oleadas (`Panel_RightHUD`) para mantener despejada la zona central derecha donde se ubica el Monolito. Muestra la secuencia activa de 4 teclas (`Q`, `W`, `E`, `R`) con códigos de color elemental, barra de tiempo restante y aviso de bloqueo de 2.5 segundos ante pulsaciones erróneas.
 * **Panel Inferior Central (`Panel_BottomHUD`):** Barra de selección con botones interactivos (`TowerSelectorUI`) para elegir entre los tres tipos de defensas (`Básico`, `Cazador`, `Tótem`), mostrando su coste en recursos y resaltando en verde la selección activa.
 * **Interfaz en Espacio de Mundo (*World Space*):** Cada enemigo incorpora sobre su cabeza un `Canvas` local con un `Slider` de salud bicolor (verde/rojo) que se actualiza reactivamente al recibir daño.
+* **Capacidad Arcana (Límite de Esbirros):** Cada nivel limita el número máximo de invocaciones activas simultáneas (`6` en Nivel 1, `8` en Nivel 2 y `10` en Nivel 3) para fomentar el posicionamiento estratégico y la mejora de torres frente al despliegue masivo. El HUD muestra el contador en `Panel_TowerLimit` (a la derecha de `Panel_BottomHUD`) y despliega un aviso superpuesto (`Panel_MaxTowers`) al alcanzar el límite, desbloqueándose al instante al vender un esbirro.
+* **Enfriamiento en la Forja de Runas:** Al completar una secuencia correcta, `RuneForgeManager` aplica una recarga de `2` segundos (`completionCooldown`) con indicador visual verde en `RuneForgeUI`, mostrando la recompensa obtenida y evitando la generación ininterrumpida de oro.
+* **Llamada Anticipada de Oleadas:** El descanso automático entre oleadas se ajusta a `3` segundos. `WaveManager` activa `Btn_CallWaveEarly` al superarse el `75%` (3/4) de la duración estimada de la oleada en curso —permitiendo solapar la siguiente oleada— y durante el descanso, otorgando una bonificación de oro que decrece progresivamente hasta `0` al llegar el inicio natural de la oleada.
+* **Ayuda dinámica de esbirros (`Txt_BuildHint`):** Al seleccionar o pasar el cursor sobre cualquier botón de `Panel_BottomHUD`, la línea informativa superior muestra el nombre, el coste y la especialidad de la unidad antes de colocarla.
 
 ### Menús
 
@@ -297,6 +301,9 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 | `ActiveAbilityUI.cs` | Controlador visual de las ranuras de habilidades activas en el HUD con estado bloqueado, enfriamiento radial y resaltado de apuntado. |
 | `LevelProgress.cs` | Sistema estático de guardado de progreso mediante `PlayerPrefs` que registra el nivel máximo desbloqueado al superar cada escenario. |
 | `LevelSelectUI.cs` | Controlador del panel modal de selección de niveles en `MainMenu` con gestión de botones bloqueados/desbloqueados, cierre con `Escape` y atajos de depuración (`F9`/`F10`). |
+| `EarlyWaveButtonUI.cs` | Controlador del botón de llamada anticipada de oleada (`Btn_CallWaveEarly`) que actualiza la recompensa de oro decreciente y lanza la siguiente oleada bajo demanda. |
+| `BuildHudInfoUI.cs` | Gestor del HUD de construcción: sincroniza el contador de capacidad arcana (`Panel_TowerLimit`), el panel superpuesto de límite alcanzado (`Panel_MaxTowers`) y el texto contextual `Txt_BuildHint`. |
+| `TowerButtonHover.cs` | Detector ligero (`IPointerEnterHandler` / `IPointerExitHandler`) que muestra el rol y coste de cada esbirro en `Txt_BuildHint` al pasar el ratón sobre los botones de `Panel_BottomHUD`. |
 
 ### Modificaciones y adaptaciones
 
@@ -341,6 +348,8 @@ No se requiere persistencia en disco entre sesiones para el prototipo actual; el
 * **Desalineación de animaciones al usar pivotes distintos:** Al crear los clips de caminata de `Enemy_Human_Fast` y `Enemy_Human_Tank` con el pivote en `Center`, las tropas quedaban hundidas respecto al sendero. Se corrigió cambiando el pivote de los fotogramas a `Bottom` en el *Sprite Editor* sin rehacer los clips y reajustando el `Offset Y` del `CircleCollider2D` y la altura de su barra de vida.
 * **Desincronización del 5º hueco de runas entre niveles:** Al ampliar `Panel_RuneForge` a 5 casillas en el Prefab `MainCanvas`, el Nivel 1 mostraba el quinto cuadrado vacío hasta guardar y aplicar correctamente los *overrides* en el Prefab para que `RuneForgeUI` ocultara automáticamente las casillas sobrantes (`i < sequence.Length`).
 * **Lectura de entrada heredada en la Forja de Runas:** Se detectó que `RuneForgeManager.cs` seguía empleando `Input.GetKeyDown`; se migró a `UnityEngine.InputSystem.Keyboard.current` para cumplir con Unity 6 y `AGENTES.md`.
+* **Continuidad de la recompensa al adelantar oleadas:** Para evitar que el oro ofrecido por `Btn_CallWaveEarly` volviera a subir al terminar una oleada activa y entrar en el descanso de `3` segundos, `WaveManager` conserva en `cooldownStartReward` la recompensa restante del tramo anterior y sigue reduciéndola hasta `0`.
+* **Referencias desactualizadas en instancias de `MainCanvas`:** Tras añadir `Panel_MaxTowers` al Prefab y `shortDescription` en `BuildManager`, el Nivel 1 mostraba inicialmente el aviso de límite activo y textos por defecto; se corrigió revirtiendo el *override* local de `Limit Reached Overlay` en `Level_01` y rellenando las descripciones por escena en `BuildManager`.
 
 ### Errores conocidos
 
@@ -524,12 +533,19 @@ Ningún error bloqueante conocido en la versión actual.
   * Creación del jefe final **`Enemy_Human_Boss` (Comandante Real)** con mayor escala, `90` PV y daño letal (`10`) al Monolito, e implementación de las `6` oleadas de triple frente en `WaveManager`.
   * Ampliación de la **Forja de Runas** a **`6` teclas** en `Level_03` (añadiendo la 6ª casilla al Prefab `MainCanvas` con ocultado automático en los Niveles 1 y 2 mediante `RuneForgeUI` para mantener la progresión 4 $\rightarrow$ 5 $\rightarrow$ 6 runas).
   * Implementación del sistema de desbloqueo progresivo de niveles (`LevelProgress.cs` + registro automático en `GameManager.TriggerVictory`) y del selector modal de campaña (`LevelSelectUI.cs` y `Panel_LevelSelect`) en `MainMenu`, actualizando también la pantalla de Controles con las teclas `1` y `2`.
+  * Implementación de una pausa de recarga de `2` segundos (`completionCooldown`) tras completar secuencias en `RuneForgeManager.cs` y estado visual verde en `RuneForgeUI.cs` para equilibrar el flujo de oro.
+  * Ampliación de `WaveManager.cs` y creación de `EarlyWaveButtonUI.cs` (`Btn_CallWaveEarly`): reducción del descanso entre oleadas a `3` segundos y llamada anticipada disponible desde el `75%` de la oleada activa con recompensa de oro decreciente hasta `0` y soporte para oleadas solapadas.
+  * Implementación del límite progresivo de esbirros (`6 / 8 / 10`) en `BuildManager.cs` con liberación automática al vender desde `TowerSelectionManager.cs`, contador `Panel_TowerLimit` a la derecha de `Panel_BottomHUD` y panel bloqueante `Panel_MaxTowers` al llegar al tope.
+  * Implementación de `BuildHudInfoUI.cs` y `TowerButtonHover.cs` para mostrar dinámicamente el coste y rol de cada torre en `Txt_BuildHint` al seleccionarla o pasar el ratón por encima, dejando preparado el campo `isUnlocked` para futuras torres desbloqueables.
 * **Problemas surgidos:**
   * Al hacer clic izquierdo para lanzar *Nova de Hielo* sobre terreno construible, `FreeBuildController` procesaba el mismo clic en ese fotograma y colocaba una torre; se solucionó bloqueando la lectura del puntero durante el modo apuntado y el fotograma de disparo.
   * El botón `Jugar` del menú principal cargaba directamente el Nivel 1; se desvinculó su acción directa para que despliegue el selector modal de niveles con bloqueo progresivo.
+  * Al empezar `Level_01`, `Panel_MaxTowers` aparecía visible por un *override* sin actualizar en `BuildHudInfoUI` y todas las torres mostraban la descripción genérica hasta configurar `shortDescription` en el `BuildManager` de cada escena.
 * **Decisiones de diseño:**
   * Se optó por un mapa híbrido en el Nivel 3 (cruce en X + carril central recto exclusivo para tanques y el Comandante Real) para diferenciar tácticamente el asedio final y potenciar la combinación de *Nova de Hielo* y *Tormenta Ígnea* en el cruce.
   * Se escaló la secuencia de la Forja de Runas de forma progresiva por nivel (4 teclas en Nivel 1, 5 en Nivel 2 y 6 en Nivel 3) y se añadieron atajos de depuración (`F9`/`F10`) en `MainMenu` para facilitar las pruebas y demostración de cualquier nivel.
+  * Se mantiene el tamaño de mapa actual (~14×23 casillas) al resultar óptimo para pantalla fija sin movimiento de cámara, controlando el exceso de torres mediante el límite de capacidad arcana (`6 / 8 / 10`), la recarga de runas y futuros obstáculos decorativos en `BlockedZone`.
+    * Se descarta introducir múltiples ventanas de tutorial dentro del Nivel 1 para no cortar el ritmo de juego, priorizando la ayuda viva en `Txt_BuildHint` y reservando los desbloqueos de nuevas torres para los saltos a los Niveles 2 y 3.
 
 ### AAAA-MM-DD
 

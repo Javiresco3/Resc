@@ -28,9 +28,12 @@ public class WaveManager : MonoBehaviour
     {
         [SerializeField] private string waveName = "Oleada 1";
         [SerializeField] private EnemyGroup[] enemyGroups;
+        [Tooltip("Opcional: duración estimada manual en segundos. Si es 0, se calcula automáticamente.")]
+        [SerializeField] private float estimatedDurationOverride = 0f;
 
         public string WaveName => waveName;
         public EnemyGroup[] EnemyGroups => enemyGroups;
+        public float EstimatedDurationOverride => estimatedDurationOverride;
     }
 
     public enum WaveState
@@ -44,19 +47,36 @@ public class WaveManager : MonoBehaviour
 
     [Header("Configuración de Oleadas")]
     [SerializeField] private Wave[] waves;
-    [SerializeField] private float timeBetweenWaves = 5f;
+    [SerializeField] private float timeBetweenWaves = 3f;
     [SerializeField] private WaypointPath waypointPath;
     [SerializeField] private Transform enemiesContainer;
 
-    private int currentWaveIndex = 0;
+    [Header("Llamada Anticipada de Oleada")]
+    [SerializeField] private bool allowEarlyWaveCall = true;
+    [SerializeField] private bool allowEarlyCallBeforeFirstWave = true;
+    [SerializeField] private bool rewardBeforeFirstWave = false;
+    [SerializeField, Range(0.25f, 0.95f)] private float earlyCallUnlockFraction = 0.75f;
+    [SerializeField] private float estimatedClearTimeAfterSpawn = 8f;
+    [SerializeField] private int maxEarlyCallGold = 15;
+
+    private int nextWaveIndex = 0;
     private int activeEnemies = 0;
     private int activeSpawnRoutines = 0;
     private WaveState currentState = WaveState.WaitingToStart;
     private float countdownTimer = 0f;
 
+    private float waveElapsedTime = 0f;
+    private float currentWaveEstimatedDuration = 10f;
+    private float currentWaveUnlockTime = 7.5f;
+    private int cooldownStartReward = 0;
+
+    private bool lastNotifiedCanCall = false;
+    private int lastNotifiedEarlyReward = -1;
+
     public event Action<int, int> OnWaveChanged;
     public event Action<float> OnCountdownTick;
     public event Action OnAllWavesCompleted;
+    public event Action<bool, int> OnEarlyCallStateChanged;
 
     private void Awake()
     {
@@ -78,11 +98,18 @@ public class WaveManager : MonoBehaviour
         }
 
         countdownTimer = timeBetweenWaves;
+        cooldownStartReward = rewardBeforeFirstWave ? maxEarlyCallGold : 0;
         currentState = WaveState.Cooldown;
+        NotifyEarlyCallState(true);
     }
 
     private void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        {
+            return;
+        }
+
         if (currentState == WaveState.Cooldown)
         {
             countdownTimer -= Time.deltaTime;
@@ -92,6 +119,15 @@ public class WaveManager : MonoBehaviour
             {
                 StartNextWave();
             }
+            else
+            {
+                NotifyEarlyCallState(false);
+            }
+        }
+        else if (currentState == WaveState.Spawning || currentState == WaveState.WaveInProgress)
+        {
+            waveElapsedTime += Time.deltaTime;
+            NotifyEarlyCallState(false);
         }
     }
 
@@ -103,9 +139,79 @@ public class WaveManager : MonoBehaviour
         }
     }
 
-    public int CurrentWaveIndex => currentWaveIndex;
+    public int CurrentWaveIndex => Mathf.Max(0, nextWaveIndex - 1);
     public int TotalWaves => waves != null ? waves.Length : 0;
     public WaveState CurrentState => currentState;
+
+    public bool CanCallNextWaveEarly
+    {
+        get
+        {
+            if (!allowEarlyWaveCall || waves == null || nextWaveIndex >= waves.Length)
+            {
+                return false;
+            }
+
+            if (currentState == WaveState.Cooldown)
+            {
+                return nextWaveIndex > 0 || allowEarlyCallBeforeFirstWave;
+            }
+
+            if (currentState == WaveState.Spawning || currentState == WaveState.WaveInProgress)
+            {
+                return waveElapsedTime >= currentWaveUnlockTime;
+            }
+
+            return false;
+        }
+    }
+
+    public int GetEarlyCallGoldReward()
+    {
+        if (!CanCallNextWaveEarly)
+        {
+            return 0;
+        }
+
+        if (nextWaveIndex == 0 && !rewardBeforeFirstWave)
+        {
+            return 0;
+        }
+
+        if (currentState == WaveState.Cooldown)
+        {
+            float cooldownRatio = timeBetweenWaves > 0.01f
+                ? Mathf.Clamp01(countdownTimer / timeBetweenWaves)
+                : 0f;
+
+            return Mathf.RoundToInt(cooldownStartReward * cooldownRatio);
+        }
+
+        return CalculateActiveWaveEarlyReward();
+    }
+
+    public void CallNextWaveEarly()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        {
+            return;
+        }
+
+        if (!CanCallNextWaveEarly)
+        {
+            return;
+        }
+
+        int bonusGold = GetEarlyCallGoldReward();
+        if (bonusGold > 0 && EconomyManager.Instance != null)
+        {
+            EconomyManager.Instance.AddGold(bonusGold);
+        }
+
+        countdownTimer = 0f;
+        OnCountdownTick?.Invoke(0f);
+        StartNextWave();
+    }
 
     public void OnEnemyDefeated()
     {
@@ -115,21 +221,28 @@ public class WaveManager : MonoBehaviour
 
     private void StartNextWave()
     {
-        if (currentWaveIndex >= waves.Length)
+        if (nextWaveIndex >= waves.Length)
         {
-            currentState = WaveState.Completed;
-            OnAllWavesCompleted?.Invoke();
+            CheckWaveCompletion();
             return;
         }
 
-        OnWaveChanged?.Invoke(currentWaveIndex + 1, waves.Length);
-        LaunchWaveGroups(waves[currentWaveIndex]);
+        Wave waveToLaunch = waves[nextWaveIndex];
+        nextWaveIndex++;
+
+        waveElapsedTime = 0f;
+        currentWaveEstimatedDuration = EstimateWaveDuration(waveToLaunch);
+        currentWaveUnlockTime = currentWaveEstimatedDuration * earlyCallUnlockFraction;
+        cooldownStartReward = maxEarlyCallGold;
+
+        OnWaveChanged?.Invoke(nextWaveIndex, waves.Length);
+        LaunchWaveGroups(waveToLaunch);
+        NotifyEarlyCallState(true);
     }
 
     private void LaunchWaveGroups(Wave wave)
     {
         currentState = WaveState.Spawning;
-        activeSpawnRoutines = 0;
 
         if (wave.EnemyGroups != null)
         {
@@ -174,7 +287,7 @@ public class WaveManager : MonoBehaviour
 
         activeSpawnRoutines = Mathf.Max(0, activeSpawnRoutines - 1);
 
-        if (activeSpawnRoutines == 0)
+        if (activeSpawnRoutines == 0 && currentState == WaveState.Spawning)
         {
             currentState = WaveState.WaveInProgress;
             CheckWaveCompletion();
@@ -202,20 +315,94 @@ public class WaveManager : MonoBehaviour
 
     private void CheckWaveCompletion()
     {
-        if (currentState == WaveState.WaveInProgress && activeEnemies == 0)
+        if (activeSpawnRoutines > 0 || activeEnemies > 0)
         {
-            currentWaveIndex++;
+            return;
+        }
 
-            if (currentWaveIndex >= waves.Length)
+        if (currentState != WaveState.WaveInProgress && currentState != WaveState.Spawning)
+        {
+            return;
+        }
+
+        if (nextWaveIndex >= waves.Length)
+        {
+            currentState = WaveState.Completed;
+            NotifyEarlyCallState(true);
+            OnAllWavesCompleted?.Invoke();
+        }
+        else
+        {
+            // Si la oleada terminó antes del 75%, el descanso parte del premio máximo;
+            // si ya estaba desbloqueado, continúa decayendo desde el premio que quedaba sin subir.
+            cooldownStartReward = waveElapsedTime >= currentWaveUnlockTime
+                ? CalculateActiveWaveEarlyReward()
+                : maxEarlyCallGold;
+
+            currentState = WaveState.Cooldown;
+            countdownTimer = timeBetweenWaves;
+            NotifyEarlyCallState(true);
+        }
+    }
+
+    private float EstimateWaveDuration(Wave wave)
+    {
+        if (wave == null)
+        {
+            return Mathf.Max(1f, estimatedClearTimeAfterSpawn);
+        }
+
+        if (wave.EstimatedDurationOverride > 0f)
+        {
+            return wave.EstimatedDurationOverride;
+        }
+
+        float maxSpawnTime = 0f;
+
+        if (wave.EnemyGroups != null)
+        {
+            for (int i = 0; i < wave.EnemyGroups.Length; i++)
             {
-                currentState = WaveState.Completed;
-                OnAllWavesCompleted?.Invoke();
-            }
-            else
-            {
-                currentState = WaveState.Cooldown;
-                countdownTimer = timeBetweenWaves;
+                EnemyGroup group = wave.EnemyGroups[i];
+                if (group == null || group.Count <= 0)
+                {
+                    continue;
+                }
+
+                float groupSpawnTime = Mathf.Max(0f, group.DelayBeforeGroup)
+                    + Mathf.Max(0, group.Count - 1) * Mathf.Max(0f, group.SpawnInterval);
+
+                if (groupSpawnTime > maxSpawnTime)
+                {
+                    maxSpawnTime = groupSpawnTime;
+                }
             }
         }
+
+        return Mathf.Max(1f, maxSpawnTime + Mathf.Max(0f, estimatedClearTimeAfterSpawn));
+    }
+
+    private int CalculateActiveWaveEarlyReward()
+    {
+        float remainingWindow = Mathf.Max(0.1f, (currentWaveEstimatedDuration - currentWaveUnlockTime) + timeBetweenWaves);
+        float elapsedSinceUnlock = Mathf.Max(0f, waveElapsedTime - currentWaveUnlockTime);
+        float remainingRatio = Mathf.Clamp01(1f - (elapsedSinceUnlock / remainingWindow));
+
+        return Mathf.RoundToInt(maxEarlyCallGold * remainingRatio);
+    }
+
+    private void NotifyEarlyCallState(bool force)
+    {
+        bool canCall = CanCallNextWaveEarly;
+        int reward = GetEarlyCallGoldReward();
+
+        if (!force && canCall == lastNotifiedCanCall && reward == lastNotifiedEarlyReward)
+        {
+            return;
+        }
+
+        lastNotifiedCanCall = canCall;
+        lastNotifiedEarlyReward = reward;
+        OnEarlyCallStateChanged?.Invoke(canCall, reward);
     }
 }

@@ -9,22 +9,31 @@ public class BuildManager : MonoBehaviour
     public class TowerBlueprint
     {
         [SerializeField] private string towerName = "Esbirro Básico";
+        [SerializeField] private string shortDescription = "Ataque equilibrado";
         [SerializeField] private Tower towerPrefab;
         [SerializeField] private int cost = 50;
+        [SerializeField] private bool isUnlocked = true;
 
         public string TowerName => towerName;
+        public string ShortDescription => shortDescription;
         public Tower TowerPrefab => towerPrefab;
         public int Cost => cost;
+        public bool IsUnlocked => isUnlocked;
     }
 
     [Header("Catálogo de Torres")]
     [SerializeField] private TowerBlueprint[] availableTowers;
     [SerializeField] private Transform towersContainer;
 
+    [Header("Capacidad Arcana (Límite de Esbirros)")]
+    [SerializeField] private int maxTowers = 6;
+
     private int selectedTowerIndex = 0;
+    private int activeTowerCount = 0;
 
     public event Action<Tower, TowerSlot> OnTowerBuilt;
     public event Action<int> OnSelectedTowerChanged;
+    public event Action<int, int> OnTowerCountChanged;
 
     private void Awake()
     {
@@ -43,6 +52,8 @@ public class BuildManager : MonoBehaviour
         {
             SelectTowerByIndex(0);
         }
+
+        OnTowerCountChanged?.Invoke(activeTowerCount, maxTowers);
     }
 
     private void OnDestroy()
@@ -66,17 +77,21 @@ public class BuildManager : MonoBehaviour
         }
     }
 
+    public bool HasTowerCapacity => maxTowers <= 0 || activeTowerCount < maxTowers;
+
     public bool CanBuild
     {
         get
         {
             TowerBlueprint current = SelectedTower;
-            return current != null && current.TowerPrefab != null;
+            return current != null && current.TowerPrefab != null && current.IsUnlocked && HasTowerCapacity;
         }
     }
 
     public TowerBlueprint[] AvailableTowers => availableTowers;
     public int SelectedTowerIndex => selectedTowerIndex;
+    public int ActiveTowerCount => activeTowerCount;
+    public int MaxTowers => maxTowers;
 
     public bool HasEnoughGold()
     {
@@ -91,6 +106,11 @@ public class BuildManager : MonoBehaviour
     public void SelectTowerByIndex(int index)
     {
         if (availableTowers == null || index < 0 || index >= availableTowers.Length)
+        {
+            return;
+        }
+
+        if (!availableTowers[index].IsUnlocked)
         {
             return;
         }
@@ -121,6 +141,9 @@ public class BuildManager : MonoBehaviour
         Tower newTower = Instantiate(current.TowerPrefab, slot.GetBuildPosition(), Quaternion.identity, towersContainer);
         newTower.InitializeCost(current.Cost);
         slot.SetOccupied(newTower);
+
+        activeTowerCount++;
+        OnTowerCountChanged?.Invoke(activeTowerCount, maxTowers);
         OnTowerBuilt?.Invoke(newTower, slot);
 
         return true;
@@ -141,8 +164,17 @@ public class BuildManager : MonoBehaviour
 
         Tower newTower = Instantiate(current.TowerPrefab, buildPosition, Quaternion.identity, towersContainer);
         newTower.InitializeCost(current.Cost);
+
+        activeTowerCount++;
+        OnTowerCountChanged?.Invoke(activeTowerCount, maxTowers);
         OnTowerBuilt?.Invoke(newTower, null);
 
         return true;
+    }
+
+    public void NotifyTowerRemoved()
+    {
+        activeTowerCount = Mathf.Max(0, activeTowerCount - 1);
+        OnTowerCountChanged?.Invoke(activeTowerCount, maxTowers);
     }
 }

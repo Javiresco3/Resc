@@ -114,6 +114,11 @@ public class TowerSelectionManager : MonoBehaviour
             EconomyManager.Instance.AddGold(refund);
         }
 
+        if (BuildManager.Instance != null)
+        {
+            BuildManager.Instance.NotifyTowerRemoved();
+        }
+
         Destroy(towerToDestroy.gameObject);
     }
 }

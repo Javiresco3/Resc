@@ -18794,6 +18794,7 @@ MonoBehaviour:
   sequenceLength: 5
   sequenceTimeLimit: 6
   lockoutDuration: 2.5
+  completionCooldown: 2
   resourceReward: 12
 --- !u!4 &1036755748
 Transform:
@@ -19267,6 +19268,7 @@ MonoBehaviour:
       spawnInterval: 1.6
       delayBeforeGroup: 2.5
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   - waveName: "Oleada 2: Incursi\xF3n Veloz"
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
@@ -19279,6 +19281,7 @@ MonoBehaviour:
       spawnInterval: 0.85
       delayBeforeGroup: 1.5
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 3: Asalto Acorazado'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19296,6 +19299,7 @@ MonoBehaviour:
       spawnInterval: 0.9
       delayBeforeGroup: 5
       overridePath: {fileID: 752273225}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 4: Pinza del Reino'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19318,6 +19322,7 @@ MonoBehaviour:
       spawnInterval: 1
       delayBeforeGroup: 4
       overridePath: {fileID: 752273225}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 5: Ofensiva Final'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19340,9 +19345,16 @@ MonoBehaviour:
       spawnInterval: 0.85
       delayBeforeGroup: 2.5
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   timeBetweenWaves: 5
   waypointPath: {fileID: 752273225}
   enemiesContainer: {fileID: 0}
+  allowEarlyWaveCall: 1
+  allowEarlyCallBeforeFirstWave: 1
+  rewardBeforeFirstWave: 0
+  earlyCallUnlockFraction: 0.75
+  estimatedClearTimeAfterSpawn: 8
+  maxEarlyCallGold: 18
 --- !u!4 &1062535789
 Transform:
   m_ObjectHideFlags: 0
@@ -33910,15 +33922,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildManager
   availableTowers:
   - towerName: "B\xE1sico"
+    shortDescription: Ataque equilibrado
     towerPrefab: {fileID: 15193203245857439, guid: 5c01d7254955dbf4197f609445621c56, type: 3}
     cost: 50
+    isUnlocked: 1
   - towerName: Rapido
+    shortDescription: Disparo veloz y largo alcance
     towerPrefab: {fileID: 15193203245857439, guid: 025cd4a1e1a8cc44283d1714f5dd7641, type: 3}
     cost: 80
+    isUnlocked: 1
   - towerName: Fuerte
+    shortDescription: "Alto da\xF1o a corta distancia"
     towerPrefab: {fileID: 15193203245857439, guid: 41342f0b59e3e5b49809f0e93a6ad005, type: 3}
     cost: 120
+    isUnlocked: 1
   towersContainer: {fileID: 0}
+  maxTowers: 8
 --- !u!4 &1870765494
 Transform:
   m_ObjectHideFlags: 0
@@ -38008,10 +38027,18 @@ PrefabInstance:
       propertyPath: selectionManager
       value: 
       objectReference: {fileID: 34609127}
+    - target: {fileID: 908568444894997769, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 1710953269515206410, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: waveManager
       value: 
       objectReference: {fileID: 1062535788}
+    - target: {fileID: 2089315779989562221, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.a
+      value: 0.6666667
+      objectReference: {fileID: 0}
     - target: {fileID: 2399633256866412653, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -38177,6 +38204,18 @@ PrefabInstance:
         a cambio de mayor recompensa.\\n\u2022 Nueva habilidad (Tecla 1): Nova de
         Hielo \u2014 congela y ralentiza enemigos en \xE1rea."
       objectReference: {fileID: 0}
+    - target: {fileID: 4680248589742634726, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: limitReachedText
+      value: 
+      objectReference: {fileID: 2425324579568057741}
+    - target: {fileID: 4680248589742634726, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: limitReachedOverlay
+      value: 
+      objectReference: {fileID: 2425324579568057742}
+    - target: {fileID: 4749404429033671698, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 110
+      objectReference: {fileID: 0}
     - target: {fileID: 5074198964240123878, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_Name
       value: MainCanvas
@@ -38224,6 +38263,14 @@ PrefabInstance:
     - target: {fileID: 6425660639937458110, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6726739516377101172, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSize
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6726739516377101172, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6812181136054452953, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: gameManager
@@ -38401,6 +38448,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8786725102802464046, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.a
+      value: 0.78431374
+      objectReference: {fileID: 0}
     - target: {fileID: 8909894063535127306, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: runeForgeManager
       value: 
@@ -38414,6 +38465,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+--- !u!114 &2425324579568057741 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9064784011442843847, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &2425324579568057742 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7608860539217279266, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

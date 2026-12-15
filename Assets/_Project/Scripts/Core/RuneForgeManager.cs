@@ -18,16 +18,19 @@ public class RuneForgeManager : MonoBehaviour
     [SerializeField] private int sequenceLength = 4;
     [SerializeField] private float sequenceTimeLimit = 6f;
     [SerializeField] private float lockoutDuration = 2f;
+    [SerializeField] private float completionCooldown = 2f;
     [SerializeField] private int resourceReward = 25;
 
     private RuneType[] currentSequence;
     private int currentStepIndex = 0;
     private float timer = 0f;
     private bool isLocked = false;
+    private bool isCoolingDown = false;
 
     public event Action<RuneType[], int> OnSequenceUpdated;
     public event Action<float, float, bool> OnTimerUpdated;
     public event Action<bool> OnLockoutChanged;
+    public event Action<bool> OnCooldownChanged;
     public event Action<int> OnSequenceCompleted;
 
     private void Awake()
@@ -67,6 +70,12 @@ public class RuneForgeManager : MonoBehaviour
             return;
         }
 
+        if (isCoolingDown)
+        {
+            UpdateCompletionCooldownTimer();
+            return;
+        }
+
         UpdateSequenceTimer();
         HandleRuneInput();
     }
@@ -82,6 +91,7 @@ public class RuneForgeManager : MonoBehaviour
     public RuneType[] CurrentSequence => currentSequence;
     public int CurrentStepIndex => currentStepIndex;
     public bool IsLocked => isLocked;
+    public bool IsCoolingDown => isCoolingDown;
     public int ResourceReward => resourceReward;
 
     public static string GetKeyLabel(RuneType rune)
@@ -110,6 +120,19 @@ public class RuneForgeManager : MonoBehaviour
         {
             isLocked = false;
             OnLockoutChanged?.Invoke(false);
+            GenerateNewSequence();
+        }
+    }
+
+    private void UpdateCompletionCooldownTimer()
+    {
+        timer -= Time.deltaTime;
+        OnTimerUpdated?.Invoke(Mathf.Max(0f, timer), completionCooldown, false);
+
+        if (timer <= 0f)
+        {
+            isCoolingDown = false;
+            OnCooldownChanged?.Invoke(false);
             GenerateNewSequence();
         }
     }
@@ -190,7 +213,18 @@ public class RuneForgeManager : MonoBehaviour
         }
 
         OnSequenceCompleted?.Invoke(resourceReward);
-        GenerateNewSequence();
+
+        if (completionCooldown > 0f)
+        {
+            isCoolingDown = true;
+            timer = completionCooldown;
+            OnCooldownChanged?.Invoke(true);
+            OnTimerUpdated?.Invoke(timer, completionCooldown, false);
+        }
+        else
+        {
+            GenerateNewSequence();
+        }
     }
 
     private void TriggerLockout()

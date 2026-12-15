@@ -19124,7 +19124,8 @@ MonoBehaviour:
   sequenceLength: 6
   sequenceTimeLimit: 6
   lockoutDuration: 2.5
-  resourceReward: 18
+  completionCooldown: 2
+  resourceReward: 15
 --- !u!4 &1036755748
 Transform:
   m_ObjectHideFlags: 0
@@ -19649,6 +19650,7 @@ MonoBehaviour:
       spawnInterval: 1.6
       delayBeforeGroup: 3
       overridePath: {fileID: 877400231}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 2: Cruce Veloz'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
@@ -19666,6 +19668,7 @@ MonoBehaviour:
       spawnInterval: 3
       delayBeforeGroup: 2
       overridePath: {fileID: 877400231}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 3: Vanguardia Real'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19683,6 +19686,7 @@ MonoBehaviour:
       spawnInterval: 0.75
       delayBeforeGroup: 2.5
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 4: Tenaza Blindada'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19700,6 +19704,7 @@ MonoBehaviour:
       spawnInterval: 0.65
       delayBeforeGroup: 2.5
       overridePath: {fileID: 877400231}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 5: Antesala del Caos'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
@@ -19717,6 +19722,7 @@ MonoBehaviour:
       spawnInterval: 0.75
       delayBeforeGroup: 1.5
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   - waveName: 'Oleada 6: Comandante Real'
     enemyGroups:
     - enemyPrefab: {fileID: 8605340769892146058, guid: 83f2c70f55632584cb6633342a6dff5c, type: 3}
@@ -19739,9 +19745,16 @@ MonoBehaviour:
       spawnInterval: 0.7
       delayBeforeGroup: 3
       overridePath: {fileID: 1644090955}
+    estimatedDurationOverride: 0
   timeBetweenWaves: 5
   waypointPath: {fileID: 752273225}
   enemiesContainer: {fileID: 0}
+  allowEarlyWaveCall: 1
+  allowEarlyCallBeforeFirstWave: 1
+  rewardBeforeFirstWave: 0
+  earlyCallUnlockFraction: 0.75
+  estimatedClearTimeAfterSpawn: 8
+  maxEarlyCallGold: 20
 --- !u!4 &1062535789
 Transform:
   m_ObjectHideFlags: 0
@@ -34808,15 +34821,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildManager
   availableTowers:
   - towerName: "B\xE1sico"
+    shortDescription: Ataque equilibrado
     towerPrefab: {fileID: 15193203245857439, guid: 5c01d7254955dbf4197f609445621c56, type: 3}
     cost: 50
+    isUnlocked: 1
   - towerName: Rapido
+    shortDescription: Disparo veloz y largo alcance
     towerPrefab: {fileID: 15193203245857439, guid: 025cd4a1e1a8cc44283d1714f5dd7641, type: 3}
     cost: 80
+    isUnlocked: 1
   - towerName: Fuerte
+    shortDescription: "Alto da\xF1o a corta distancia"
     towerPrefab: {fileID: 15193203245857439, guid: 41342f0b59e3e5b49809f0e93a6ad005, type: 3}
     cost: 120
+    isUnlocked: 1
   towersContainer: {fileID: 0}
+  maxTowers: 10
 --- !u!4 &1870765494
 Transform:
   m_ObjectHideFlags: 0
@@ -38174,7 +38194,7 @@ MonoBehaviour:
   iceNovaVfxPrefab: {fileID: 889379708352167026, guid: 69e8fa0178a2b5241bc99c3c5e628138, type: 3}
   firestormUnlocked: 1
   firestormCooldown: 24
-  firestormRadius: 2.5
+  firestormRadius: 2
   firestormDamage: 8
   firestormVfxPrefab: {fileID: 889379708352167026, guid: 0c9fa16bf95bd4740bf734acb6eead2a, type: 3}
   enemyLayer:
@@ -38917,6 +38937,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4428506472390025215, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428506472390025215, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3131743515054259700, guid: e1bbc5d9f2022b04cb0906cae3e4fd6f, type: 3}
+    - target: {fileID: 4428506472390025215, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.b
+      value: 0.1254902
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428506472390025215, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.g
+      value: 0.27450982
+      objectReference: {fileID: 0}
+    - target: {fileID: 4428506472390025215, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8117647
+      objectReference: {fileID: 0}
     - target: {fileID: 4443256229466488004, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: levelTitle
       value: 'Nivel 3: El Asedio al Monolito'
@@ -38937,6 +38977,22 @@ PrefabInstance:
         \u2014 desata fuego masivo en \xE1rea.\\n\u2022 Amenaza final: El Comandante
         Real avanzar\xE1 por el centro en la \xFAltima oleada."
       objectReference: {fileID: 0}
+    - target: {fileID: 4528422662434643807, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680248589742634726, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: limitReachedText
+      value: 
+      objectReference: {fileID: 2425324579568057742}
+    - target: {fileID: 4680248589742634726, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: limitReachedOverlay
+      value: 
+      objectReference: {fileID: 2425324579568057743}
+    - target: {fileID: 4749404429033671698, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 110
+      objectReference: {fileID: 0}
     - target: {fileID: 5074198964240123878, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_Name
       value: MainCanvas
@@ -38947,7 +39003,7 @@ PrefabInstance:
       objectReference: {fileID: 1870765493}
     - target: {fileID: 5999484974083724677, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 500
+      value: 460
       objectReference: {fileID: 0}
     - target: {fileID: 6425660639937458110, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -39160,6 +39216,22 @@ PrefabInstance:
 --- !u!224 &2425324579568057741 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4528422662434643807, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2425324579568057742 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9064784011442843847, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &2425324579568057743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7608860539217279266, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
   m_PrefabInstance: {fileID: 2425324579568057740}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

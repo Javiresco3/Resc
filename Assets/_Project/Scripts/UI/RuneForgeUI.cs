@@ -23,6 +23,7 @@ public class RuneForgeUI : MonoBehaviour
     [SerializeField] private Slider timerSlider;
     [SerializeField] private Image timerFillImage;
     [SerializeField] private TMP_Text statusText;
+    [SerializeField] private string defaultStatusText = "Forja Rúnica (Pulsa Q-W-E-R)";
 
     [Header("Colores por Elemento")]
     [SerializeField] private Color fireColor = new Color(0.85f, 0.25f, 0.2f, 1f);
@@ -33,8 +34,10 @@ public class RuneForgeUI : MonoBehaviour
     [Header("Colores de Estado")]
     [SerializeField] private Color completedStepColor = new Color(0.25f, 0.25f, 0.25f, 0.6f);
     [SerializeField] private Color lockedSlotColor = new Color(0.45f, 0.12f, 0.12f, 0.9f);
+    [SerializeField] private Color cooldownSlotColor = new Color(0.16f, 0.42f, 0.24f, 0.85f);
     [SerializeField] private Color normalTimerColor = new Color(1f, 0.84f, 0f, 1f);
     [SerializeField] private Color lockedTimerColor = new Color(1f, 0.23f, 0.23f, 1f);
+    [SerializeField] private Color cooldownTimerColor = new Color(0.32f, 0.85f, 0.45f, 1f);
 
     [Header("Referencias")]
     [SerializeField] private RuneForgeManager runeForgeManager;
@@ -71,6 +74,7 @@ public class RuneForgeUI : MonoBehaviour
         runeForgeManager.OnSequenceUpdated += HandleSequenceUpdated;
         runeForgeManager.OnTimerUpdated += HandleTimerUpdated;
         runeForgeManager.OnLockoutChanged += HandleLockoutChanged;
+        runeForgeManager.OnCooldownChanged += HandleCooldownChanged;
         runeForgeManager.OnSequenceCompleted += HandleSequenceCompleted;
         isSubscribed = true;
     }
@@ -85,6 +89,7 @@ public class RuneForgeUI : MonoBehaviour
         runeForgeManager.OnSequenceUpdated -= HandleSequenceUpdated;
         runeForgeManager.OnTimerUpdated -= HandleTimerUpdated;
         runeForgeManager.OnLockoutChanged -= HandleLockoutChanged;
+        runeForgeManager.OnCooldownChanged -= HandleCooldownChanged;
         runeForgeManager.OnSequenceCompleted -= HandleSequenceCompleted;
         isSubscribed = false;
     }
@@ -128,9 +133,9 @@ public class RuneForgeUI : MonoBehaviour
             }
         }
 
-        if (statusText != null && (runeForgeManager == null || !runeForgeManager.IsLocked))
+        if (statusText != null && (runeForgeManager == null || (!runeForgeManager.IsLocked && !runeForgeManager.IsCoolingDown)))
         {
-            statusText.text = "Forja Rúnica";
+            statusText.text = defaultStatusText;
         }
     }
 
@@ -144,7 +149,18 @@ public class RuneForgeUI : MonoBehaviour
 
         if (timerFillImage != null)
         {
-            timerFillImage.color = isLockedState ? lockedTimerColor : normalTimerColor;
+            if (isLockedState)
+            {
+                timerFillImage.color = lockedTimerColor;
+            }
+            else if (runeForgeManager != null && runeForgeManager.IsCoolingDown)
+            {
+                timerFillImage.color = cooldownTimerColor;
+            }
+            else
+            {
+                timerFillImage.color = normalTimerColor;
+            }
         }
     }
 
@@ -152,26 +168,28 @@ public class RuneForgeUI : MonoBehaviour
     {
         if (isLocked)
         {
-            if (runeSlots != null)
-            {
-                for (int i = 0; i < runeSlots.Length; i++)
-                {
-                    RuneSlotUI slot = runeSlots[i];
-                    if (slot != null && slot.BackgroundImage != null)
-                    {
-                        slot.BackgroundImage.color = lockedSlotColor;
-                    }
-                }
-            }
+            TintActiveSlots(lockedSlotColor);
 
             if (statusText != null)
             {
-                statusText.text = "¡Fallo! Bloqueado (2s)";
+                statusText.text = "¡Fallo! Bloqueado";
             }
         }
         else if (statusText != null)
         {
-            statusText.text = "Forja Rúnica";
+            statusText.text = defaultStatusText;
+        }
+    }
+
+    private void HandleCooldownChanged(bool isCoolingDown)
+    {
+        if (isCoolingDown)
+        {
+            TintActiveSlots(cooldownSlotColor);
+        }
+        else if (statusText != null)
+        {
+            statusText.text = defaultStatusText;
         }
     }
 
@@ -180,6 +198,23 @@ public class RuneForgeUI : MonoBehaviour
         if (statusText != null)
         {
             statusText.text = $"+{reward} Recursos";
+        }
+    }
+
+    private void TintActiveSlots(Color color)
+    {
+        if (runeSlots == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < runeSlots.Length; i++)
+        {
+            RuneSlotUI slot = runeSlots[i];
+            if (slot != null && slot.BackgroundImage != null && (slot.RootObject == null || slot.RootObject.activeSelf))
+            {
+                slot.BackgroundImage.color = color;
+            }
         }
     }
 

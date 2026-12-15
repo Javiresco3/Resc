@@ -407,7 +407,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.45, y: 1.45, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6305293114025903220}
@@ -488,7 +488,7 @@ MonoBehaviour:
   targetPath: {fileID: 0}
   moveSpeed: 0.85
   reachThreshold: 0.05
-  damageToBase: 20
+  damageToBase: 3
   spriteRenderer: {fileID: 5488417848747543298}
   facesRightByDefault: 1
   slowedTintColor: {r: 0.55, g: 0.85, b: 1, a: 1}
