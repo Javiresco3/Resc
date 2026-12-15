@@ -152,7 +152,7 @@ Al iniciar cada nivel se despliega un panel introductorio modal (`Panel_LevelInt
 
 ### Diagrama de flujo
 
-`Menú Principal (MainMenu)` $\rightarrow$ `Introducción de Nivel (Panel_LevelIntro)` $\rightarrow$ `Oleada en curso (Combate, Forja de Runas e Invocación)` $\leftrightarrow$ `Menú de Pausa (Escape / P)` $\rightarrow$ `Descanso entre oleadas (4s)` $\rightarrow$ `Fin de partida (Panel Victoria o Panel Derrota con texto narrativo)` $\rightarrow$ `Reinicio de nivel o vuelta a MainMenu`
+`Menú Principal (MainMenu)` $\rightarrow$ `Selector de Niveles (Panel_LevelSelect con desbloqueo progresivo)` $\rightarrow$ `Introducción de Nivel (Panel_LevelIntro)` $\rightarrow$ `Oleada en curso (Combate, Forja de Runas, Invocación y Habilidades Activas)` $\leftrightarrow$ `Menú de Pausa (Escape / P)` $\rightarrow$ `Descanso entre oleadas` $\rightarrow$ `Fin de partida (Panel Victoria con desbloqueo de siguiente nivel o Panel Derrota)` $\rightarrow$ `Siguiente Nivel, Reinicio o MainMenu`
 
 ### HUD
 
@@ -172,6 +172,7 @@ La interfaz de partida (`MainCanvas`, escalada a `1920x1080` mediante *Scale Wit
 * **Panel de Derrota (`Panel_Defeat`):** Pantalla modal que se activa cuando la salud del Monolito llega a cero, bloqueando la interacción con el tablero y permitiendo reiniciar la partida o regresar al `Menú Principal`.
 * **Panel Inferior Izquierdo (`Panel_TowerInspector`):** Panel contextual (`TowerActionUI`) que se despliega al hacer clic sobre una torre ya construida, mostrando su nivel, estadísticas actuales, botón de mejora (reactivo al saldo disponible) y botón de venta con reembolso.
 * **Panel de Introducción de Nivel (`Panel_LevelIntro` / `LevelIntroUI`):** Ventana modal que aparece al cargar cada escena deteniendo la simulación (`Time.timeScale = 0`) hasta que el jugador pulsa `¡Defender!`; presenta el contexto narrativo del nivel y un resumen de las mecánicas disponibles.
+* **Selector de Niveles (`Panel_LevelSelect` / `LevelSelectUI`):** Panel modal desplegado al pulsar `Jugar` en `MainMenu` que muestra los tres niveles de la campaña. Los niveles 2 y 3 permanecen bloqueados visualmente hasta superar el nivel inmediatamente anterior (progreso persistente mediante `PlayerPrefs` en `LevelProgress.cs`), e incluye atajos de prueba (`F9` para desbloquear todos y `F10` para reiniciar el progreso) y controles actualizados con las teclas `1` y `2`.
 
 ## 10. Dirección de arte
 
@@ -294,6 +295,8 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 | `LevelIntroUI.cs` | Controlador del panel modal de introducción por nivel con pausa inicial, textos narrativos configurables por escena y resumen de controles. |
 | `ActiveAbilityManager.cs` | Gestor de habilidades activas (`Nova de Hielo` y `Tormenta Ígnea`) con desbloqueo progresivo por nivel, apuntado en área, *cooldowns* y detección sin asignaciones de memoria. |
 | `ActiveAbilityUI.cs` | Controlador visual de las ranuras de habilidades activas en el HUD con estado bloqueado, enfriamiento radial y resaltado de apuntado. |
+| `LevelProgress.cs` | Sistema estático de guardado de progreso mediante `PlayerPrefs` que registra el nivel máximo desbloqueado al superar cada escenario. |
+| `LevelSelectUI.cs` | Controlador del panel modal de selección de niveles en `MainMenu` con gestión de botones bloqueados/desbloqueados, cierre con `Escape` y atajos de depuración (`F9`/`F10`). |
 
 ### Modificaciones y adaptaciones
 
@@ -511,6 +514,22 @@ Ningún error bloqueante conocido en la versión actual.
 * **Decisiones de diseño:**
   * Se dejan los acabados decorativos de mapas, el cambio visual de enemigos por nivel y las animaciones de muerte para la fase final de pulido, priorizando cerrar primero la estructura jugable y mecánicas de los tres niveles.
   * Se mantiene visible el panel de habilidades bloqueadas desde el Nivel 1 para anticipar la progresión al jugador y reutilizar el mismo Prefab `MainCanvas` en todas las escenas.
+
+### 2026-12-15
+
+* **Qué se ha hecho:**
+  * Resolución del conflicto de entrada entre habilidades activas y colocación de torres: se añadió `IsBlockingPointerInput` con registro de fotograma (`Time.frameCount`) en `ActiveAbilityManager.cs` y comprobación preventiva en `FreeBuildController.cs` para evitar construir torres accidentalmente al lanzar o cancelar una habilidad.
+  * Creación y registro en *Build Profiles* de la escena final **`Level_03`** enlazada desde `Level_02`, con diseño de mapa híbrido de tres frentes: cruce central en "X" (`WaypointPath_North` y `WaypointPath_South`) atravesado por una avenida central recta (`WaypointPath_Center`) en la capa `BlockedZone`.
+  * Activación de la segunda habilidad activa (**Tormenta Ígnea**, tecla `2`) en `Level_03` junto a su prefab visual `VFX_Firestorm`, y configuración de sus textos narrativos en `LevelIntroUI`, `Panel_Victory` y `Panel_Defeat`.
+  * Creación del jefe final **`Enemy_Human_Boss` (Comandante Real)** con mayor escala, `90` PV y daño letal (`10`) al Monolito, e implementación de las `6` oleadas de triple frente en `WaveManager`.
+  * Ampliación de la **Forja de Runas** a **`6` teclas** en `Level_03` (añadiendo la 6ª casilla al Prefab `MainCanvas` con ocultado automático en los Niveles 1 y 2 mediante `RuneForgeUI` para mantener la progresión 4 $\rightarrow$ 5 $\rightarrow$ 6 runas).
+  * Implementación del sistema de desbloqueo progresivo de niveles (`LevelProgress.cs` + registro automático en `GameManager.TriggerVictory`) y del selector modal de campaña (`LevelSelectUI.cs` y `Panel_LevelSelect`) en `MainMenu`, actualizando también la pantalla de Controles con las teclas `1` y `2`.
+* **Problemas surgidos:**
+  * Al hacer clic izquierdo para lanzar *Nova de Hielo* sobre terreno construible, `FreeBuildController` procesaba el mismo clic en ese fotograma y colocaba una torre; se solucionó bloqueando la lectura del puntero durante el modo apuntado y el fotograma de disparo.
+  * El botón `Jugar` del menú principal cargaba directamente el Nivel 1; se desvinculó su acción directa para que despliegue el selector modal de niveles con bloqueo progresivo.
+* **Decisiones de diseño:**
+  * Se optó por un mapa híbrido en el Nivel 3 (cruce en X + carril central recto exclusivo para tanques y el Comandante Real) para diferenciar tácticamente el asedio final y potenciar la combinación de *Nova de Hielo* y *Tormenta Ígnea* en el cruce.
+  * Se escaló la secuencia de la Forja de Runas de forma progresiva por nivel (4 teclas en Nivel 1, 5 en Nivel 2 y 6 en Nivel 3) y se añadieron atajos de depuración (`F9`/`F10`) en `MainMenu` para facilitar las pruebas y demostración de cualquier nivel.
 
 ### AAAA-MM-DD
 

@@ -20,6 +20,11 @@ public class LevelSelectUI : MonoBehaviour
         public GameObject LockOverlay => lockOverlay;
     }
 
+    [Header("Panel y Botones de Apertura/Cierre")]
+    [SerializeField] private GameObject levelSelectPanel;
+    [SerializeField] private Button openPanelButton;
+    [SerializeField] private Button closePanelButton;
+
     [Header("Botones de Selección de Nivel")]
     [SerializeField] private LevelButtonSlot[] levelSlots;
 
@@ -31,22 +36,33 @@ public class LevelSelectUI : MonoBehaviour
     private void Awake()
     {
         RegisterListeners();
+
+        if (levelSelectPanel != null)
+        {
+            levelSelectPanel.SetActive(false);
+        }
     }
 
-    private void OnEnable()
+    private void Start()
     {
         RefreshSlots();
     }
 
     private void Update()
     {
-        if (!enableDebugShortcuts)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
         {
             return;
         }
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (levelSelectPanel != null && levelSelectPanel.activeSelf && keyboard.escapeKey.wasPressedThisFrame)
+        {
+            ClosePanel();
+            return;
+        }
+
+        if (!enableDebugShortcuts)
         {
             return;
         }
@@ -67,6 +83,24 @@ public class LevelSelectUI : MonoBehaviour
     private void OnDestroy()
     {
         UnregisterListeners();
+    }
+
+    public void OpenPanel()
+    {
+        RefreshSlots();
+
+        if (levelSelectPanel != null)
+        {
+            levelSelectPanel.SetActive(true);
+        }
+    }
+
+    public void ClosePanel()
+    {
+        if (levelSelectPanel != null)
+        {
+            levelSelectPanel.SetActive(false);
+        }
     }
 
     public void RefreshSlots()
@@ -100,6 +134,16 @@ public class LevelSelectUI : MonoBehaviour
 
     private void RegisterListeners()
     {
+        if (openPanelButton != null)
+        {
+            openPanelButton.onClick.AddListener(OpenPanel);
+        }
+
+        if (closePanelButton != null)
+        {
+            closePanelButton.onClick.AddListener(ClosePanel);
+        }
+
         if (levelSlots == null)
         {
             return;
@@ -126,6 +170,16 @@ public class LevelSelectUI : MonoBehaviour
 
     private void UnregisterListeners()
     {
+        if (openPanelButton != null)
+        {
+            openPanelButton.onClick.RemoveListener(OpenPanel);
+        }
+
+        if (closePanelButton != null)
+        {
+            closePanelButton.onClick.RemoveListener(ClosePanel);
+        }
+
         if (levelSlots == null || cachedListeners == null)
         {
             return;

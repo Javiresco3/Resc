@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 431076012093384568}
   - component: {fileID: 8722173134326964815}
   m_Layer: 0
-  m_Name: Hielo
+  m_Name: VFX_Firestorm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2264885266520959378, guid: e1bbc5d9f2022b04cb0906cae3e4fd6f, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: -3131743515054259700, guid: e1bbc5d9f2022b04cb0906cae3e4fd6f, type: 3}
+  m_Color: {r: 0.8113208, g: 0.27386913, b: 0.12629052, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
