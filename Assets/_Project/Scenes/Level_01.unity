@@ -211,6 +211,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &18729428 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1483744231269554958, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &18729429 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 25374348876737618, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &34609126
 GameObject:
   m_ObjectHideFlags: 0
@@ -6220,6 +6242,11 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &425981043 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7903630269756917128, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &429553537
 GameObject:
   m_ObjectHideFlags: 0
@@ -9799,6 +9826,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &577301217 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4235979131532197533, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &580893807
 GameObject:
   m_ObjectHideFlags: 0
@@ -26202,6 +26240,11 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1464548435 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6479334378901830388, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1477789539
 GameObject:
   m_ObjectHideFlags: 0
@@ -26386,6 +26429,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1491038501 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1024721436018199646, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1491038502 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4112062231046397389, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1496834407
 GameObject:
   m_ObjectHideFlags: 0
@@ -33236,6 +33301,16 @@ MonoBehaviour:
     towerPrefab: {fileID: 15193203245857439, guid: 41342f0b59e3e5b49809f0e93a6ad005, type: 3}
     cost: 120
     isUnlocked: 1
+  - towerName: Glacial
+    shortDescription: Ralentiza enemigos al impactar
+    towerPrefab: {fileID: 15193203245857439, guid: 404103d7ae650e344821b2e3a3f970dc, type: 3}
+    cost: 75
+    isUnlocked: 0
+  - towerName: "\xCDgneo"
+    shortDescription: Inflige quemadura continua
+    towerPrefab: {fileID: 15193203245857439, guid: d33f1ef5bb285974aaa8569fa50d48be, type: 3}
+    cost: 95
+    isUnlocked: 0
   towersContainer: {fileID: 0}
   maxTowers: 6
 --- !u!4 &1870765494
@@ -37213,6 +37288,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2118214401 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4341738060780506382, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+  m_PrefabInstance: {fileID: 2425324579568057740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &2121060670
 GameObject:
   m_ObjectHideFlags: 0
@@ -37589,6 +37675,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 348320450958959598, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 348320450958959598, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 890922828097870669, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: economyManager
       value: 
@@ -37597,6 +37691,18 @@ PrefabInstance:
       propertyPath: selectionManager
       value: 
       objectReference: {fileID: 34609127}
+    - target: {fileID: 908568444894997769, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 575
+      objectReference: {fileID: 0}
+    - target: {fileID: 975632201214837369, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 575
+      objectReference: {fileID: 0}
+    - target: {fileID: 975632201214837369, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 82
+      objectReference: {fileID: 0}
     - target: {fileID: 1710953269515206410, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: waveManager
       value: 
@@ -37664,6 +37770,10 @@ PrefabInstance:
     - target: {fileID: 4216525645033920077, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4348233064178380136, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_Spacing
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4405859027496471108, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_Pivot.x
@@ -37749,6 +37859,23 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 106638667}
+    - target: {fileID: 4443256229466488004, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: mechanicsContent
+      value: "\u2022 Forja R\xFAnica (Teclas Q-W-E-R): Completa la secuencia superior
+        derecha para generar recursos extra.\n\u2022 Invocaci\xF3n (Barra inferior
+        + Clic en hierba): Despliega esbirros en casillas verdes.\n\u2022 Gesti\xF3n
+        (Clic sobre esbirro): Consulta su alcance, mej\xF3ralo o v\xE9ndelo.\n\u2022
+        Esbirros iniciales: B\xE1sico (equilibrado), R\xE1pido (gran alcance y cadencia)
+        y Fuerte (alto da\xF1o a corta distancia). Capacidad arcana: 6 esbirros."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4537350235542020304, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4537350235542020304, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 4680248589742634726, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: limitReachedText
       value: 
@@ -37761,6 +37888,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 110
       objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023206207241245780, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5074198964240123878, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_Name
       value: MainCanvas
@@ -37769,6 +37920,82 @@ PrefabInstance:
       propertyPath: buildManager
       value: 
       objectReference: {fileID: 1870765493}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[3].button
+      value: 
+      objectReference: {fileID: 18729428}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[4].button
+      value: 
+      objectReference: {fileID: 1491038501}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[3].labelText
+      value: 
+      objectReference: {fileID: 577301217}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[4].labelText
+      value: 
+      objectReference: {fileID: 2118214401}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[3].lockOverlay
+      value: 
+      objectReference: {fileID: 1464548435}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[4].lockOverlay
+      value: 
+      objectReference: {fileID: 425981043}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[3].backgroundImage
+      value: 
+      objectReference: {fileID: 18729429}
+    - target: {fileID: 5580133113944520670, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: buttonSlots.Array.data[4].backgroundImage
+      value: 
+      objectReference: {fileID: 1491038502}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812804550300748992, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5872623382120678896, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.351221
+      objectReference: {fileID: 0}
+    - target: {fileID: 5872623382120678896, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.7660377
+      objectReference: {fileID: 0}
+    - target: {fileID: 5872623382120678896, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.75384
+      objectReference: {fileID: 0}
+    - target: {fileID: 5872623382120678896, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4284138432
+      objectReference: {fileID: 0}
     - target: {fileID: 6425660639937458110, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -37792,6 +38019,10 @@ PrefabInstance:
     - target: {fileID: 6425660639937458110, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6726739516377101172, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6812181136054452953, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: gameManager
@@ -37820,6 +38051,14 @@ PrefabInstance:
     - target: {fileID: 7067190299926502309, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135754215959036198, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135754215959036198, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 7495922541016971366, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: economyManager
@@ -37957,6 +38196,10 @@ PrefabInstance:
       propertyPath: runeForgeManager
       value: 
       objectReference: {fileID: 1036755747}
+    - target: {fileID: 9064784011442843847, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 9070047622691511619, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

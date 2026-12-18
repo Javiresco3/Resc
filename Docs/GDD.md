@@ -1,4 +1,4 @@
-# Nombre del juego - Documento de diseño (GDD)
+# Resc - Documento de diseño (GDD)
 
 ## 1. Ficha del juego
 
@@ -63,8 +63,8 @@ Defender el monolito arcano situado al final del sendero evitando que las tropas
 
 1. **Analizar la ruta:** Identificar por dónde avanzarán los enemigos en la oleada actual.
 2. **Canalizar maná:** Completar patrones de runas en el altar para generar maná rápidamente.
-3. **Desplegar y mejorar defensas:** Invocar esbirros y estructuras en las casillas adyacentes al camino y mejorar sus atributos.
-4. **Intervención directa:** Utilizar habilidades activas de control o daño cuando la línea de defensa se vea desbordada o en situaciones estratégicas.
+3. **Desplegar y mejorar defensas:** Invocar esbirros y estructuras en las casillas adyacentes al camino respetando la capacidad arcana y mejorar sus atributos.
+4. **Intervención directa:** Utilizar habilidades activas de control o daño cuando la línea de defensa se vea desbordada o en situaciones estratégicas, y decidir si adelantar la siguiente oleada a cambio de recursos extra.
 5. **Fin de oleada:** Evaluar bajas, recoger maná residual y preparar la siguiente fase.
 
 ### Condiciones de victoria y derrota
@@ -74,9 +74,9 @@ Defender el monolito arcano situado al final del sendero evitando que las tropas
 
 ### Progresión
 
-* **Nivel 1:** Sendero de pradera abierta, invasores humanos básicos (aldeanos y milicia ligera), runas simples y esbirro oscuro básico de proyectil rápido.
-* **Nivel 2:** Caminos bifurcados con terreno corrupto, tropas humanas con escudos y armaduras intermedias, runas de complejidad media, invocación de ralentización y habilidad activa de área (Nova de Hielo).
-* **Nivel 3:** Múltiples accesos al monolito, asalto de la caballería pesada y el Comandante Real (jefe final), runas complejas y esbirros de daño masivo en área.
+* **Nivel 1:** Sendero de pradera abierta, invasores humanos básicos, runas de 4 teclas, capacidad para 6 esbirros y las 3 invocaciones iniciales (Básico, Cazador y Tótem/Gólem).
+* **Nivel 2:** Caminos bifurcados con terreno corrupto, tropas más resistentes, runas de 5 teclas, capacidad para 8 esbirros, desbloqueo del Esbirro Glacial (ralentización) y la habilidad activa **Nova de Hielo** (`Tecla 1`).
+* **Nivel 3:** Mapa híbrido de triple acceso (cruce en "X" más avenida central recta), asalto masivo encabezado por el **Comandante Real** (jefe final), runas de 6 teclas, capacidad para 10 esbirros, desbloqueo del Esbirro Ígneo (quemadura continua) y la habilidad activa **Tormenta Ígnea** (`Tecla 2`).
 
 ---
 
@@ -84,69 +84,74 @@ Defender el monolito arcano situado al final del sendero evitando que las tropas
 
 | Mecánica | Descripción | Control | Nivel en el que aparece |
 | --- | --- | --- | --- |
-| **Invocación de esbirros oscuros** | Invocar criaturas y tótems defensivos en nodos del mapa gastando maná. | Clic izquierdo | Nivel 1 |
-| **Forja de Runas** | Resolver secuencias rúnicas temporizadas (`Q-W-E-R`) en el panel lateral para generar maná. Un fallo bloquea el panel 2 segundos y cambia la secuencia. La longitud y recompensa aumentan con el nivel. | Teclado (`Q`, `W`, `E`, `R`) | Nivel 1 |
-| **Mejora de atributos** | Incrementar daño, alcance o cadencia de una criatura invocada pagando maná. | Clic sobre unidad + interfaz | Nivel 2 |
-| **Habilidad activa: Nova de Hielo** | Congela y ralentiza a los enemigos en un radio determinado durante unos segundos. | Tecla 1 o Clic HUD + Clic en mapa | Nivel 2 |
-| **Habilidad activa: Tormenta Ígnea** | Daño masivo de fuego en área para despejar acumulaciones críticas de tropas. | Tecla 2 o Clic HUD + Clic en mapa | Nivel 3 |
+| **Invocación de esbirros oscuros** | Invocar criaturas y tótems defensivos sobre casillas válidas del mapa (`1x1`) gastando recursos. | Clic izquierdo | Nivel 1 |
+| **Capacidad Arcana (Límite de esbirros)** | Limita el número máximo de invocaciones activas simultáneas (`6` en Nivel 1, `8` en Nivel 2 y `10` en Nivel 3) para priorizar la colocación táctica y las mejoras frente al despliegue masivo. | Automática (se libera al vender) | Nivel 1 |
+| **Forja de Runas** | Resolver secuencias rúnicas temporizadas (`Q-W-E-R`) en el panel lateral para generar recursos. Completar una secuencia aplica una recarga de `2s` y un fallo bloquea el panel `2.5s`. La longitud escala por nivel (`4 -> 5 -> 6` teclas). | Teclado (`Q`, `W`, `E`, `R`) | Nivel 1 |
 | **Mejora y venta de esbirros** | Seleccionar una torre colocada muestra su círculo de alcance, permite subirla hasta nivel 3 mejorando alcance, cadencia y daño, o venderla recuperando el 70% de los recursos invertidos. | Clic izquierdo sobre torre + HUD | Nivel 1 |
+| **Llamada anticipada de oleada** | Permite lanzar la siguiente oleada antes de tiempo desde el `75%` de la oleada activa o durante el descanso de `3s`, otorgando oro extra que decrece progresivamente hasta `0`. | Clic en `Btn_CallWaveEarly` | Nivel 1 |
+| **Habilidad activa: Nova de Hielo** | Congela y ralentiza a los enemigos en un radio determinado durante unos segundos e inflige daño ligero. | Tecla `1` o Clic HUD + Clic en mapa | Nivel 2 |
+| **Habilidad activa: Tormenta Ígnea** | Daño masivo de fuego en área para despejar acumulaciones críticas de tropas y desgastar al jefe final. | Tecla `2` o Clic HUD + Clic en mapa | Nivel 3 |
 
 ## 6. Controles
 
 | Acción | Teclado | Ratón |
 | --- | --- | --- |
 | **Canalizar Runa (Fuego / Hielo / Naturaleza / Arcano)** | `Q`, `W`, `E`, `R` | - |
-| **Seleccionar / Colocar esbirro defensor** | - | Clic izquierdo |
-| **Cancelar colocación / Deseleccionar** | `Escape` | Clic derecho |
-| **Activar Nova de Hielo (Nivel 2)** | `1` | Clic en icono del HUD + Clic en mapa |
+| **Seleccionar / Colocar / Inspeccionar esbirro defensor** | - | Clic izquierdo |
+| **Cancelar colocación, habilidad o deseleccionar torre** | `Escape` | Clic derecho o Clic fuera |
+| **Llamar siguiente oleada anticipadamente** | - | Clic en `Btn_CallWaveEarly` |
+| **Activar Nova de Hielo (Nivel 2+)** | `1` | Clic en icono del HUD + Clic en mapa |
 | **Activar Tormenta Ígnea (Nivel 3)** | `2` | Clic en icono del HUD + Clic en mapa |
 | **Pausa / Menú** | `Escape` / `P` | Clic en botón de pausa |
-| **Cancelar colocación / Deseleccionar torre** | `Escape` | Clic derecho o Clic fuera |
+| **Atajos de depuración de progreso (en `MainMenu`)** | `F9` (desbloquear) / `F10` (reiniciar) | - |
 
 ### Aprendizaje de controles
 
-Al iniciar cada nivel se despliega un panel introductorio modal (`Panel_LevelIntro` / `LevelIntroUI`) que pausa el inicio de la primera oleada hasta que el jugador pulsa `¡Defender!`, contextualizando la historia del nivel y resumiendo los controles clave. Durante la partida, tanto la Forja de Runas (`Forja Rúnica (Pulsa Q-W-E-R)`) como la barra de invocación (`Invocar esbirros (Clic en hierba)`) incluyen etiquetas guía permanentes para reforzar el aprendizaje pasivo sin interrumpir el ritmo.
+Al iniciar cada nivel se despliega un panel introductorio modal (`Panel_LevelIntro` / `LevelIntroUI`) que pausa el inicio de la primera oleada hasta que el jugador pulsa `¡Defender!`, contextualizando la historia del nivel y resumiendo los controles clave y el rol de los esbirros disponibles o recién desbloqueados. Durante la partida, la Forja de Runas (`Forja Rúnica (Pulsa Q-W-E-R)`), la línea contextual dinámica `Txt_BuildHint` (que muestra coste y especialidad al seleccionar o pasar el cursor sobre cada botón de torre), el aviso superpuesto `Panel_MaxTowers` al alcanzar el límite de invocaciones y el botón interactivo `Btn_CallWaveEarly` refuerzan el aprendizaje pasivo sin interrumpir el ritmo.
 
 ## 7. Niveles
 
 ### Nivel 1: Sendero del Valle de Resc
 
-* **Objetivo:** Sobrevivir a las 4 oleadas de tropas humanas evitando que la salud del Monolito arcano (10 PV) llegue a cero.
-* **Elemento nuevo:** Invocación de esbirros oscuros en cuadrícula (`1x1`) y canalización activa de secuencias rúnicas (`Q-W-E-R`) para sostener la generación de recursos.
-* **Escena de Unity:** `Assets/_Project/Scenes/Level_01.unity` (o el nombre exacto de tu escena principal).
-* **Duración y dificultad:** 2,5 - 3 minutos / Dificultad progresiva (4 oleadas deterministas en un mapa en serpentina de `20x12` unidades, con 4 segundos de descanso entre rondas y formaciones combinadas de vanguardia blindada y pelotones rápidos).
+* **Objetivo:** Sobrevivir a las 4 oleadas de tropas humanas evitando que la salud del Monolito arcano (`10 PV`) llegue a cero.
+* **Elemento nuevo:** Invocación de los 3 esbirros iniciales en cuadrícula (`1x1`) con límite de `6` invocaciones simultáneas, mejora y venta de torres, llamada anticipada de oleadas y Forja de Runas de `4` teclas (`Q-W-E-R`).
+* **Escena de Unity:** `Assets/_Project/Scenes/Level_01.unity`
+* **Duración y dificultad:** 2,5 - 3 minutos / Dificultad introductoria progresiva (4 oleadas deterministas en un mapa en serpentina de ~`14x23` casillas, con `3` segundos de descanso entre rondas y formaciones combinadas de vanguardia blindada y pelotones rápidos).
 * **Contenido opcional:** Superar el nivel manteniendo intactos los 10 puntos de vida del Monolito.
 
-### Nivel 2: Nombre
+### Nivel 2: Tierras Corruptas
 
-* **Objetivo:**
-* **Elemento nuevo:**
-* **Escena de Unity:**
-* **Duración y dificultad:**
-* **Contenido opcional:**
+* **Objetivo:** Defender el Monolito (`10 PV`) a lo largo de 5 oleadas simultáneas procedentes de dos frentes independientes (`WaypointPath_North` y `WaypointPath_South`).
+* **Elemento nuevo:** Doble ruta de ataque, ampliación de la Forja de Runas a `5` teclas, aumento de la Capacidad Arcana a `8` esbirros, desbloqueo del **Esbirro Glacial (`Tower_Ice`)** y de la habilidad activa **Nova de Hielo (`Tecla 1`)**.
+* **Escena de Unity:** `Assets/_Project/Scenes/Level_02.unity`
+* **Duración y dificultad:** 3,5 - 4 minutos / Dificultad intermedia (5 oleadas coordinadas por ambos carriles que obligan a dividir defensas y usar ralentización para contener grupos rápidos y blindados).
+* **Contenido opcional:** Completar las 5 oleadas sin sufrir daño en el Monolito y maximizando bonificaciones por llamada anticipada.
 
-### Nivel 3: Nombre
+### Nivel 3: El Asedio al Monolito
 
-* **Objetivo:**
-* **Elemento nuevo:**
-* **Escena de Unity:**
-* **Duración y dificultad:**
-* **Contenido opcional:**
+* **Objetivo:** Resistir 6 oleadas de asedio total a través de tres accesos y derrotar al **Comandante Real (`Enemy_Human_Boss`)** antes de que alcance el Monolito.
+* **Elemento nuevo:** Mapa híbrido de triple frente (cruce central en "X" con `WaypointPath_North` y `WaypointPath_South` atravesado por la avenida recta `WaypointPath_Center`), Forja de Runas de `6` teclas, Capacidad Arcana ampliada a `10` esbirros, desbloqueo del **Esbirro Ígneo (`Tower_Fire`)**, habilidad activa **Tormenta Ígnea (`Tecla 2`)** y combate contra Jefe Final.
+* **Escena de Unity:** `Assets/_Project/Scenes/Level_03.unity`
+* **Duración y dificultad:** 4,5 - 5 minutos / Dificultad alta (6 oleadas intensas donde la sinergia entre control de masas glacial, daño continuo ígneo y habilidades activas en el cruce central resulta decisiva).
+* **Contenido opcional:** Derrotar al Comandante Real conservando el Monolito con la salud completa.
 
 ## 8. Personajes y enemigos
 
 ### Personaje del jugador
 
 * **El Hechicero de Resc (Representado por el Monolito Arcano):** Núcleo defensivo situado en el extremo derecho del sendero con **10 puntos de vida**. Si los invasores alcanzan su posición, le infligen daño directo; si su salud llega a 0, se produce la derrota.
-* **Esbirro Básico (`Tower_Basic`):** Unidad defensiva equilibrada con coste de **50 recursos**, radio de detección de **2.6 unidades**, cadencia de **1.0 disparo/segundo** y proyectiles mágicos de **1 punto de daño**.
+* **Esbirro Básico (`Tower_Basic`):** Unidad defensiva equilibrada con coste de **50 recursos**, radio de detección de **2.6 unidades**, cadencia de **1.0 disparo/segundo** y proyectiles direccionales de viento de **1 punto de daño** que rotan hacia el objetivo.
 * **Esbirro Cazador (`Tower_Fast`):** Unidad ágil de largo alcance (**3.3 unidades**) con coste de **80 recursos**, alta cadencia (**2.0 disparos/segundo**) y proyectiles rápidos de **1 punto de daño**, especializada en interceptar exploradores veloces.
 * **Tótem / Gólem Pesado (`Tower_Heavy`):** Estructura de alto impacto con coste de **120 recursos**, corto alcance (**2.2 unidades**), cadencia lenta (**0.6 disparos/segundo**) y proyectiles pesados de **5 puntos de daño**, diseñada para derribar caballeros blindados.
+* **Esbirro Glacial (`Tower_Ice`):** Unidad de control desbloqueada en el **Nivel 2** con coste de **75 recursos**, radio de detección de **2.8 unidades** y cadencia de **0.85 disparos/segundo**. Dispara proyectiles congelantes (`Projectile_Ice`) que ralentizan temporalmente a los invasores al impactar (`ApplySlow` + tinte celeste).
+* **Esbirro Ígneo (`Tower_Fire`):** Unidad de daño prolongado desbloqueada en el **Nivel 3** con coste de **95 recursos**, radio de detección de **2.6 unidades** y cadencia de **0.75 disparos/segundo**. Reutiliza la base visual del antiguo esbirro de fuego y dispara proyectiles incendiarios (`Projectile_Fire`) que infligen quemadura continua en el tiempo (`ApplyBurn` + tinte anaranjado), acumulable visualmente con la ralentización mediante mezcla de tintes en `EnemyMovement`.
 
 ### Enemigos y obstáculos
 
 * **Soldado Humano Básico (`Enemy_Human_Basic`):** Infantería estándar que avanza siguiendo la ruta marcada por waypoints (`WaypointPath`), orientando su sprite horizontalmente (`flipX`). Posee **6 puntos de vida**, velocidad media (`2.2`), inflige **1 punto de daño** al Monolito si llega al final y otorga **5 recursos** al ser abatido.
 * **Explorador Humano Rápido (`Enemy_Human_Fast`):** Unidad ligera de alta velocidad (`3.8`) y baja resistencia (**4 puntos de vida**), diseñada para avanzar en pelotones compactos y rebasar defensas ocupadas. Inflige **1 punto de daño** al Monolito y otorga **4 recursos** al ser derrotada.
 * **Caballero Pesado (`Enemy_Human_Tank`):** Tropa blindada de avance lento (`1.2`) y gran resistencia (**25 puntos de vida**). Encabeza las formaciones avanzadas como escudo frente a las torres con fijación de objetivo, inflige **3 puntos de daño** al Monolito si alcanza la meta y otorga **15 recursos** al ser eliminada.
+* **Comandante Real (`Enemy_Human_Boss`):** Jefe final del **Nivel 3** que lidera el asalto por la avenida central recta (`WaypointPath_Center`) en la oleada 6. Presenta mayor escala (`1.45x`), avance implacable (`0.85`), **90 puntos de vida**, recompensa de **50 recursos** e inflige **10 puntos de daño** al Monolito (derrota inmediata si alcanza el objetivo).
 
 ## 9. Interfaz y flujo de pantallas
 
@@ -160,23 +165,23 @@ La interfaz de partida (`MainCanvas`, escalada a `1920x1080` mediante *Scale Wit
 
 * **Panel Superior Izquierdo (`Panel_LeftHUD`):** Muestra los puntos de vida restantes del Monolito (`Txt_BaseHealth`) y el saldo de recursos disponibles (`Txt_Gold`), acompañado del botón de acceso rápido a pausa (`Btn_HudPause`).
 * **Panel Superior Derecho (`Panel_RightHUD`):** Muestra la cuenta atrás previa a cada asalto y el progreso de rondas (`Txt_Wave`).
-* **Panel Superior-Medio Derecho (`Panel_RuneForge`):** Situado en el lateral derecho justo debajo del contador de oleadas (`Panel_RightHUD`) para mantener despejada la zona central derecha donde se ubica el Monolito. Muestra la secuencia activa de 4 teclas (`Q`, `W`, `E`, `R`) con códigos de color elemental, barra de tiempo restante y aviso de bloqueo de 2.5 segundos ante pulsaciones erróneas.
-* **Panel Inferior Central (`Panel_BottomHUD`):** Barra de selección con botones interactivos (`TowerSelectorUI`) para elegir entre los tres tipos de defensas (`Básico`, `Cazador`, `Tótem`), mostrando su coste en recursos y resaltando en verde la selección activa.
+* **Botón de Llamada Anticipada (`Btn_CallWaveEarly` / `EarlyWaveButtonUI`):** Situado en la parte superior central; aparece a partir del `75%` de duración estimada de la oleada activa y durante el descanso de `3` segundos, indicando la bonificación de oro decreciente hasta `0` y permitiendo solapar la siguiente oleada.
+* **Panel Superior-Medio Derecho (`Panel_RuneForge` / `RuneForgeUI`):** Situado debajo de `Panel_RightHUD` para mantener despejado el Monolito. Muestra dinámicamente la secuencia activa según el nivel (`4`, `5` o `6` teclas `Q-W-E-R`) con códigos de color elemental, barra de tiempo restante, bloqueo rojo de `2.5s` por fallo y estado verde de recarga (`completionCooldown` de `2s`) tras cada acierto.
+* **Panel Inferior Central (`Panel_BottomHUD` / `TowerSelectorUI`):** Barra compacta que aloja los 5 esbirros de la campaña desde el Nivel 1 (3 iniciales + Glacial en Nivel 2 + Ígneo en Nivel 3), mostrando nombre, coste, resaltado verde de la selección activa y candado visual (`Panel_Lock`) sobre las unidades todavía bloqueadas (`IsUnlocked` en `BuildManager`).
+* **Ayuda Dinámica de Esbirros (`Txt_BuildHint` / `BuildHudInfoUI`):** Línea informativa situada sobre `Panel_BottomHUD` que actualiza en vivo el nombre, coste y especialidad de cada esbirro al seleccionarlo o pasar el cursor por encima (`TowerButtonHover`).
+* **Capacidad Arcana y Aviso de Límite (`Panel_TowerLimit` y `Panel_MaxTowers`):** Contador colocado a la derecha de `Panel_BottomHUD` que refleja las invocaciones activas frente al tope del nivel (`6 / 8 / 10`). Al alcanzarse el límite, `Panel_MaxTowers` cubre la barra de invocación recordando que se debe mejorar o vender una unidad, ocultándose de inmediato al liberar un hueco.
+* **Panel Inferior Izquierdo (`Panel_TowerInspector` / `TowerActionUI`):** Panel contextual que se despliega al hacer clic sobre una torre ya construida, mostrando su nivel, estadísticas actuales, botón de mejora (reactivo al saldo disponible) y botón de venta con reembolso del 70%.
+* **Panel Inferior Derecho (`Panel_Abilities` / `ActiveAbilityUI`):** Muestra las dos habilidades activas (`Nova de Hielo` en tecla `1` y `Tormenta Ígnea` en tecla `2`) con estado bloqueado en niveles previos, enfriamiento radial (`Radial 360`), contador en segundos y resaltado durante el apuntado.
 * **Interfaz en Espacio de Mundo (*World Space*):** Cada enemigo incorpora sobre su cabeza un `Canvas` local con un `Slider` de salud bicolor (verde/rojo) que se actualiza reactivamente al recibir daño.
-* **Capacidad Arcana (Límite de Esbirros):** Cada nivel limita el número máximo de invocaciones activas simultáneas (`6` en Nivel 1, `8` en Nivel 2 y `10` en Nivel 3) para fomentar el posicionamiento estratégico y la mejora de torres frente al despliegue masivo. El HUD muestra el contador en `Panel_TowerLimit` (a la derecha de `Panel_BottomHUD`) y despliega un aviso superpuesto (`Panel_MaxTowers`) al alcanzar el límite, desbloqueándose al instante al vender un esbirro.
-* **Enfriamiento en la Forja de Runas:** Al completar una secuencia correcta, `RuneForgeManager` aplica una recarga de `2` segundos (`completionCooldown`) con indicador visual verde en `RuneForgeUI`, mostrando la recompensa obtenida y evitando la generación ininterrumpida de oro.
-* **Llamada Anticipada de Oleadas:** El descanso automático entre oleadas se ajusta a `3` segundos. `WaveManager` activa `Btn_CallWaveEarly` al superarse el `75%` (3/4) de la duración estimada de la oleada en curso —permitiendo solapar la siguiente oleada— y durante el descanso, otorgando una bonificación de oro que decrece progresivamente hasta `0` al llegar el inicio natural de la oleada.
-* **Ayuda dinámica de esbirros (`Txt_BuildHint`):** Al seleccionar o pasar el cursor sobre cualquier botón de `Panel_BottomHUD`, la línea informativa superior muestra el nombre, el coste y la especialidad de la unidad antes de colocarla.
 
 ### Menús
 
-* **Menú Principal (`MainMenu.unity` / `MainMenuUI`):** Escena inicial del juego con el título de la obra, acceso directo al Nivel 1 (`Jugar`), panel informativo de controles (`Controles`) y cierre de aplicación (`Salir`).
+* **Menú Principal (`MainMenu.unity` / `MainMenuUI`):** Escena inicial del juego con el título de la obra, acceso al selector de campaña (`Jugar`), panel informativo de controles (`Controles`, actualizado con `1` y `2`) y cierre de aplicación (`Salir`).
+* **Selector de Niveles (`Panel_LevelSelect` / `LevelSelectUI`):** Panel modal desplegado al pulsar `Jugar` en `MainMenu` que muestra los tres niveles de la campaña. Los niveles 2 y 3 permanecen bloqueados visualmente hasta superar el nivel inmediatamente anterior (progreso persistente mediante `PlayerPrefs` en `LevelProgress.cs`), e incluye atajos de prueba (`F9` para desbloquear todos y `F10` para reiniciar el progreso) y cierre con `Escape`.
+* **Panel de Introducción de Nivel (`Panel_LevelIntro` / `LevelIntroUI`):** Ventana modal que aparece al cargar cada escena deteniendo la simulación (`Time.timeScale = 0`) hasta que el jugador pulsa `¡Defender!`; presenta el contexto narrativo del nivel y un resumen de las mecánicas y unidades disponibles.
 * **Menú de Pausa (`Panel_Pause` / `PauseUI`):** Panel modal activable en cualquier momento de la partida mediante las teclas `Escape`, `P` o el botón del HUD; detiene la simulación (`Time.timeScale = 0`) y permite `Continuar`, `Reiniciar` el nivel o volver al `Menú Principal`.
-* **Panel de Victoria (`Panel_Victory`):** Pantalla modal oscura superpuesta al completar todas las oleadas; detiene la simulación (`Time.timeScale = 0`) y ofrece los botones `Volver a jugar` y `Menú Principal`.
-* **Panel de Derrota (`Panel_Defeat`):** Pantalla modal que se activa cuando la salud del Monolito llega a cero, bloqueando la interacción con el tablero y permitiendo reiniciar la partida o regresar al `Menú Principal`.
-* **Panel Inferior Izquierdo (`Panel_TowerInspector`):** Panel contextual (`TowerActionUI`) que se despliega al hacer clic sobre una torre ya construida, mostrando su nivel, estadísticas actuales, botón de mejora (reactivo al saldo disponible) y botón de venta con reembolso.
-* **Panel de Introducción de Nivel (`Panel_LevelIntro` / `LevelIntroUI`):** Ventana modal que aparece al cargar cada escena deteniendo la simulación (`Time.timeScale = 0`) hasta que el jugador pulsa `¡Defender!`; presenta el contexto narrativo del nivel y un resumen de las mecánicas disponibles.
-* **Selector de Niveles (`Panel_LevelSelect` / `LevelSelectUI`):** Panel modal desplegado al pulsar `Jugar` en `MainMenu` que muestra los tres niveles de la campaña. Los niveles 2 y 3 permanecen bloqueados visualmente hasta superar el nivel inmediatamente anterior (progreso persistente mediante `PlayerPrefs` en `LevelProgress.cs`), e incluye atajos de prueba (`F9` para desbloquear todos y `F10` para reiniciar el progreso) y controles actualizados con las teclas `1` y `2`.
+* **Panel de Victoria (`Panel_Victory`):** Pantalla modal oscura superpuesta al completar todas las oleadas con texto narrativo de victoria; detiene la simulación (`Time.timeScale = 0`), desbloquea automáticamente el siguiente nivel y ofrece los botones `Siguiente Nivel` (`Btn_VictoryNext`, oculto en el Nivel 3), `Volver a jugar` y `Menú Principal`.
+* **Panel de Derrota (`Panel_Defeat`):** Pantalla modal que se activa cuando la salud del Monolito llega a cero con mensaje narrativo de derrota, bloqueando la interacción con el tablero y permitiendo reiniciar la partida o regresar al `Menú Principal`.
 
 ## 10. Dirección de arte
 
@@ -217,16 +222,14 @@ Todos los paquetes gráficos seleccionados comparten la misma cuadrícula base d
 ### Efectos visuales y partículas
 
 * Efectos visuales procedentes de *Pixel Magic Sprite Effects* (`TimedEffect`): sello de invocación oscuro animado fotograma a fotograma (`VFX_SummonDark` mediante `Animator`) al desplegar esbirros, e impactos elementales diferenciados por tipo de ataque (`VFX_HitFire`, `VFX_HitArcane` y `VFX_HitRock`) que acompañan al enemigo golpeado a la altura del torso.
-* Proyectiles diferenciados por rol (`Projectile_Magic`, `Projectile_Fast` y `Projectile_Heavy`) que persiguen dinámicamente la posición del objetivo fijado hasta impactar.
+* Proyectiles diferenciados por rol (`Projectile_Magic` direccional de viento con rotación hacia el objetivo, `Projectile_Fast`, `Projectile_Heavy`, `Projectile_Ice` y `Projectile_Fire`) que persiguen dinámicamente al objetivo fijado mediante `Rigidbody2D` en `FixedUpdate`.
 * Barras de vida flotantes por enemigo con actualización instantánea al recibir cada golpe.
-* Textos flotantes en espacio de mundo (`FloatingText` / `GameFeelManager`):** Retroalimentación textual ascendente con desvanecimiento suave al abatir enemigos (`+5`, `+4`, `+15`), al canalizar secuencias rúnicas (`+8 Recursos`) sobre el Monolito y al subir de nivel una torre (`¡Nivel 2!`, `¡Nivel 3!`).
-* Ciclos de caminata animados (`Animator` + `AnimatorController` en bucle) en los tres prefabs de tropas humanas (`Enemy_Human_Basic`, `Enemy_Human_Fast` y `Enemy_Human_Tank`), con velocidad de reproducción escalada según la rapidez de cada unidad y pivote unificado en `Bottom`.
-* Indicador circular de área en tiempo real (`AbilityTargetIndicator`) y explosión de área congelante (`VFX_IceNova`) al apuntar y lanzar habilidades activas sobre el mapa.
+* Ciclos de caminata animados (`Animator` + `AnimatorController` en bucle) en los prefabs de tropas humanas (`Enemy_Human_Basic`, `Enemy_Human_Fast`, `Enemy_Human_Tank` y `Enemy_Human_Boss`), con velocidad de reproducción escalada según la rapidez de cada unidad y pivote unificado en `Bottom`.
+* Indicador circular de área en tiempo real (`AbilityTargetIndicator`) y explosiones mágicas de área (`VFX_IceNova` y `VFX_Firestorm`) al apuntar y lanzar habilidades activas sobre el mapa.
 
 ### Iluminación
 
 Iluminación plana 2D (URP 2D) para garantizar máxima claridad visual en todo el mapa sin zonas oscuras que oculten enemigos o casillas.
-Feedback de estados alterados y habilidades activas: La *Nova de Hielo* tiñe de azul celeste a los enemigos ralentizados mientras dura el efecto (`EnemyMovement.ApplySlow`), y el HUD muestra enfriamiento radial (`Radial 360`), contador en segundos y resaltado al apuntar (`ActiveAbilityUI`).
 
 ### Cámara
 
@@ -235,9 +238,10 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 ### Técnicas de game feel
 
 * **Parpadeo reactivo de daño (`EnemyHitFlash`):** Cada impacto reduce la salud del enemigo y tiñe brevemente su sprite (`0.08s`) para confirmar visualmente el golpe sin depender exclusivamente del audio.
-* **Textos flotantes en espacio de mundo (`FloatingText` / `GameFeelManager`):** Retroalimentación textual ascendente con desvanecimiento suave sobre el Monolito al canalizar secuencias rúnicas (`+8 Recursos`) y sobre las torres al subir de nivel (`¡Nivel 2!`, `¡Nivel 3!`).
-* **Previsualización cromática en cuadrícula:** Al desplazar el cursor sobre el terreno (`FreeBuildController`), un indicador visual se encaja automáticamente en la baldosa (`1x1`) bajo el ratón y se tiñe de verde si la casilla está libre y hay recursos suficientes, o de rojo si está ocupada, pertenece al camino o falta saldo.
-* **Feedback de Forja de Runas:** Cada pulsación correcta oscurece el nodo rúnico completado, el éxito otorga recursos inmediatos y el fallo tiñe de rojo las casillas durante los 2.5 segundos de bloqueo.
+* **Textos flotantes en espacio de mundo (`FloatingText` / `GameFeelManager`):** Retroalimentación textual ascendente con desvanecimiento suave al abatir enemigos (`+5`, `+4`, `+15`, `+50`), al canalizar secuencias rúnicas sobre el Monolito y al subir de nivel una torre (`¡Nivel 2!`, `¡Nivel 3!`).
+* **Feedback de estados alterados y habilidades activas:** La ralentización (*Nova de Hielo* y *Esbirro Glacial*) tiñe de azul celeste a los enemigos, la quemadura (*Esbirro Ígneo*) los tiñe de naranja y ambos efectos se mezclan cromáticamente cuando coinciden sobre un mismo objetivo (`EnemyMovement`). Además, `Panel_Abilities` muestra enfriamiento radial (`Radial 360`), contador en segundos y resaltado al apuntar (`ActiveAbilityUI`).
+* **Previsualización cromática en cuadrícula:** Al desplazar el cursor sobre el terreno (`FreeBuildController`), un indicador visual se encaja automáticamente en la baldosa (`1x1`) bajo el ratón y se tiñe de verde si la casilla está libre, hay capacidad arcana y saldo suficiente, o de rojo en caso contrario; se oculta automáticamente al apuntar habilidades o inspeccionar torres.
+* **Feedback de Forja de Runas:** Cada pulsación correcta oscurece el nodo rúnico completado, el éxito otorga recursos inmediatos con recarga verde de `2s` y el fallo tiñe de rojo las casillas durante los `2.5s` de bloqueo.
 * **Fijación de objetivo (*Target Lock*) y orientación:** Las torres mantienen el foco sobre un mismo enemigo hasta abatirlo o hasta que abandona su radio de alcance, volteando su sprite horizontalmente (`flipX`) hacia el objetivo al igual que los enemigos según su sentido de marcha.
 
 ## 13. Recursos de terceros
@@ -262,42 +266,42 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 ### Áreas de uso
 
 * **Redacción y formalización del GDD:** Apoyo en la estructuración de la documentación y en la redacción formal de los conceptos, mecánicas y apartados de diseño definidos por el autor.
-* **Código:** Generación de estructuras base de scripts, consultas de sintaxis, refactorización y depuración bajo las restricciones de rendimiento y arquitectura fijadas en `AGENTS.md`. A continuación se detalla cada script implementado con asistencia de IA y su rol:
+* **Código:** Generación de estructuras base de scripts, consultas de sintaxis, refactorización y depuración bajo las restricciones de rendimiento y arquitectura fijadas en `AGENTES.md`. A continuación se detalla cada script implementado con asistencia de IA y su rol:
 
 | Script | Rol / Funcionalidad asistida |
 | --- | --- |
 | `WaypointPath.cs` | Gestión del array serializado de waypoints y renderizado de líneas de ruta con Gizmos en el editor. |
-| `EnemyMovement.cs` | Desplazamiento frame a frame (`Vector3.MoveTowards`), orientación de sprite horizontal (`flipX`) y daño a la base al llegar a la meta. |
+| `EnemyMovement.cs` | Desplazamiento frame a frame (`Vector3.MoveTowards`), orientación de sprite horizontal (`flipX`) y daño a la base al llegar a la meta. Ampliado con ralentización temporal (`ApplySlow`) y gestión visual combinada de estados alterados (ralentización celeste y quemadura anaranjada). |
 | `EnemySpawner.cs` | Temporizador de spawn a intervalos fijos, instanciación tipada de prefabs e inyección de la ruta en tiempo de ejecución. |
 | `BaseHealth.cs` | Singleton del Monolito, gestión del daño recibido y disparo de eventos de fin de partida (`Action`). |
 | `BaseHealthUI.cs` | Suscripción a eventos de salud para actualización reactiva del texto TextMeshPro sin sobrecargar el bucle `Update`. |
-| `Tower.cs` | Detección perimetral de enemigos en rango mediante `Physics2D.OverlapCircle` con `ContactFilter2D` (sin asignación de memoria) y control de cadencia de disparo. |
-| `Projectile.cs` | Persecución rectilínea hacia el objetivo asignado y aplicación de daño al colisionar. |
-| `EnemyHealth.cs` | Control de puntos de vida del enemigo, recepción de impactos de proyectiles y destrucción controlada con eventos. |
+| `Tower.cs` | Detección perimetral de enemigos en rango mediante `Physics2D.OverlapCircle` con `ContactFilter2D` (sin asignación de memoria), orientación horizontal hacia el objetivo, progresión de mejoras y control de cadencia de disparo. |
+| `Projectile.cs` | Movimiento físico cinemático en `FixedUpdate` (`Rigidbody2D`), persecución hacia el objetivo asignado, rotación opcional (`rotateTowardsTarget` + `rotationAngleOffset`) y aplicación modular de daño, ralentización y quemadura al impactar. |
+| `EnemyHealth.cs` | Control de puntos de vida del enemigo, recepción de impactos de proyectiles, daño periódico por quemadura (`ApplyBurn`) con refresco de duración y destrucción controlada con eventos. |
 | `EnemyHealthBar.cs` | Vinculación reactiva del Slider de salud en espacio de mundo (*World Space*) mediante eventos desacoplados, sin llamadas en bucle `Update`. |
 | `EconomyManager.cs` | Gestión centralizada de recursos (oro), validación de transacciones y disparo de eventos de saldo. |
 | `EconomyUI.cs` | Refresco reactivo del contador de oro en la interfaz mediante eventos C#, sin sobrecarga de polling. |
-| `WaveManager.cs` | Control de flujo de rondas, lanzamiento concurrente de grupos mixtos por corrutinas, estados de oleada y balance de enemigos activos. |
+| `WaveManager.cs` | Control de flujo de rondas, lanzamiento concurrente de grupos mixtos por múltiples rutas (`overridePath`), llamada anticipada desde el 75% con oro decreciente, soporte de oleadas solapadas y balance de enemigos activos. |
 | `WaveUI.cs` | Actualización basada en eventos del estado de oleadas, cuenta atrás y victoria en TextMeshPro. |
-| `BuildManager.cs` | Singleton gestor del catálogo de torres, selección por índice, validación de saldo económico e instanciación sobre el mapa. |
+| `BuildManager.cs` | Singleton gestor del catálogo de torres (`isUnlocked`, `shortDescription`), selección por índice, límite de capacidad arcana (`maxTowers`), validación de saldo económico e instanciación sobre el mapa. |
 | `TowerSlot.cs` | Prototipo inicial de casillas fijas construibles mediante eventos de ratón y retroalimentación visual de coste. |
-| `FreeBuildController.cs` | Controlador global de construcción con ajuste automático a cuadrícula (`SnapToGrid`), validación física sin asignación de memoria (`OverlapCircle`) e indicador visual de baldosa bajo el cursor. |
-| `TowerSelectorUI.cs` | Gestión reactiva de la barra inferior de selección de torres, actualización de etiquetas de coste y resaltado visual del botón activo. |
-| `GameManager.cs` | Singleton de flujo de partida (`Playing`, `Victory`, `Defeat`), suscripción a condiciones de victoria/derrota, pausa y reinicio de escena. |
-| `GameEndUI.cs` | Activación reactiva de los paneles de Victoria y Derrota y vinculación limpia de botones de reinicio. |
-| `RuneForgeManager.cs` | Gestor de la mecánica diferencial de Forja de Runas (`Q-W-E-R`), temporizador de secuencia, bloqueo por fallo y recompensa de recursos. |
-| `RuneForgeUI.cs` | Interfaz reactiva del panel lateral de runas con colores elementales, progreso de secuencia y barra de temporizador sin consultas en `Update`. |
+| `FreeBuildController.cs` | Controlador global de construcción con ajuste automático a cuadrícula (`SnapToGrid`), validación física sin asignación de memoria (`OverlapCircle`), bloqueo preventivo durante el apuntado de habilidades e indicador visual de baldosa bajo el cursor. |
+| `TowerSelectorUI.cs` | Gestión reactiva de los 5 botones compactos de `Panel_BottomHUD` con etiquetas de coste, estado bloqueado (`Panel_Lock`), colores de selección y limpieza de *listeners*. |
+| `GameManager.cs` | Singleton de flujo de partida (`Intro`, `Playing`, `Paused`, `Victory`, `Defeat`), suscripción a condiciones de victoria/derrota, desbloqueo de progreso, pausa y transición entre escenas. |
+| `GameEndUI.cs` | Activación reactiva de los paneles de Victoria y Derrota y vinculación limpia de botones de siguiente nivel, reinicio y menú principal. |
+| `RuneForgeManager.cs` | Gestor de la mecánica diferencial de Forja de Runas (`Q-W-E-R`) con Input System, longitud escalable, temporizador de secuencia, bloqueo por fallo, recarga de `2s` tras acierto y recompensa de recursos. |
+| `RuneForgeUI.cs` | Interfaz reactiva del panel lateral de runas con colores elementales, ocultado automático de ranuras inactivas, barra de temporizador y estados de bloqueo y recarga sin consultas en `Update`. |
 | `PauseUI.cs` | Gestión reactiva del menú de pausa en partida (`Escape` / `P` / HUD) y botones de reanudación, reinicio y retorno al menú principal. |
-| `MainMenuUI.cs` | Controlador de la escena de Menú Principal (`MainMenu`) para carga de nivel, panel de controles y salida limpia de la aplicación. |
+| `MainMenuUI.cs` | Controlador de la escena de Menú Principal (`MainMenu`) para panel de controles y salida limpia de la aplicación. |
 | `TowerRangeIndicator.cs` | Renderizado del perímetro de alcance de la torre seleccionada mediante `LineRenderer` con buffer preasignado sin recolección de basura. |
-| `TowerSelectionManager.cs` | Gestor Singleton de selección de torres colocadas, coordinación del indicador de rango y ejecución de mejoras y ventas. |
+| `TowerSelectionManager.cs` | Gestor Singleton de selección de torres colocadas, coordinación del indicador de rango y ejecución de mejoras y ventas con notificación de hueco libre a `BuildManager`. |
 | `TowerActionUI.cs` | Panel contextual reactivo para mostrar estadísticas, mejorar atributos y vender esbirros colocados sin uso de `Update`. |
-| `TimedEffect.cs` | Autodestrucción temporizada de efectos visuales mágicos instanciados sin consumo en `Update`. |
+| `TimedEffect.cs` | Autodestrucción temporizada de efectos visuales mágicos instanciados con seguimiento opcional del objetivo sin consumo en `Update`. |
 | `EnemyHitFlash.cs` | Parpadeo reactivo del sprite enemigo al recibir daño mediante corrutina con `WaitForSeconds` cacheado. |
 | `FloatingText.cs` | Animación ascendente y desvanecimiento progresivo de textos informativos en espacio de mundo (*World Space*). |
-| `GameFeelManager.cs` | Orquestador desacoplado de partículas de invocación y textos flotantes suscrito a eventos de construcción, mejora y runas. |
+| `GameFeelManager.cs` | Orquestador desacoplado de partículas de invocación y textos flotantes suscrito a eventos de construcción, mejora, bajas y runas. |
 | `LevelIntroUI.cs` | Controlador del panel modal de introducción por nivel con pausa inicial, textos narrativos configurables por escena y resumen de controles. |
-| `ActiveAbilityManager.cs` | Gestor de habilidades activas (`Nova de Hielo` y `Tormenta Ígnea`) con desbloqueo progresivo por nivel, apuntado en área, *cooldowns* y detección sin asignaciones de memoria. |
+| `ActiveAbilityManager.cs` | Gestor de habilidades activas (`Nova de Hielo` y `Tormenta Ígnea`) con desbloqueo progresivo por nivel, apuntado en área, *cooldowns*, bloqueo de clic en fotograma (`IsBlockingPointerInput`) y detección sin asignaciones de memoria. |
 | `ActiveAbilityUI.cs` | Controlador visual de las ranuras de habilidades activas en el HUD con estado bloqueado, enfriamiento radial y resaltado de apuntado. |
 | `LevelProgress.cs` | Sistema estático de guardado de progreso mediante `PlayerPrefs` que registra el nivel máximo desbloqueado al superar cada escenario. |
 | `LevelSelectUI.cs` | Controlador del panel modal de selección de niveles en `MainMenu` con gestión de botones bloqueados/desbloqueados, cierre con `Escape` y atajos de depuración (`F9`/`F10`). |
@@ -319,24 +323,24 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 
 ### Estructura del proyecto
 
-Todo el contenido propio del desarrollo se centraliza bajo `Assets/_Project/` organizado por responsabilidades (`Scenes`, `Scripts/Core`, `Scripts/Combat`, `Scripts/Enemies`, `Scripts/UI`, `Prefabs/Combat`, `Prefabs/Enemies`, `Prefabs/UI`). Se establece un estándar de formato unificado mediante `.editorconfig`, y las directrices de arquitectura y restricciones para el desarrollo asistido quedan fijadas en `AGENTS.md`.
+Todo el contenido propio del desarrollo se centraliza bajo `Assets/_Project/` organizado por responsabilidades (`Scenes`, `Scripts/Core`, `Scripts/Combat`, `Scripts/Enemies`, `Scripts/UI`, `Prefabs/Combat`, `Prefabs/Enemies`, `Prefabs/UI`). Se establece un estándar de formato unificado mediante `.editorconfig`, y las directrices de arquitectura y restricciones para el desarrollo asistido quedan fijadas en `AGENTES.md`.
 
 ### Arquitectura del código
 
-* **Patrón Singleton desacoplado:** Los gestores centrales (`GameManager`, `WaveManager`, `EconomyManager`, `BuildManager`, `BaseHealth` y `RuneForgeManager`) exponen una instancia estática controlada con limpieza en `OnDestroy()`.
-* **Programación reactiva basada en eventos (`Action`):** Toda la interfaz (`BaseHealthUI`, `EconomyUI`, `WaveUI`, `GameEndUI`, `TowerSelectorUI`, `RuneForgeUI` y `EnemyHealthBar`) se suscribe a eventos C# en `Start` y se desuscribe estrictamente en `OnDestroy`, eliminando consultas repetitivas en `Update`.
-* **Optimización de memoria y CPU:** Uso de `Physics2D.OverlapCircle` con `ContactFilter2D` y buffers preasignados (`Collider2D[]`) tanto en detección de enemigos (`Tower`) como en validación de cuadrícula de construcción (`FreeBuildController`) para garantizar cero recolección de basura (*zero GC Alloc*), prohibición de `GetComponent` o `Find` en bucles, y comprobaciones explícitas de nulidad sobre objetos de Unity.
+* **Patrón Singleton desacoplado:** Los gestores centrales (`GameManager`, `WaveManager`, `EconomyManager`, `BuildManager`, `TowerSelectionManager`, `ActiveAbilityManager`, `BaseHealth` y `RuneForgeManager`) exponen una instancia estática controlada con limpieza en `OnDestroy()`.
+* **Programación reactiva basada en eventos (`Action`):** Toda la interfaz (`BaseHealthUI`, `EconomyUI`, `WaveUI`, `EarlyWaveButtonUI`, `GameEndUI`, `PauseUI`, `LevelIntroUI`, `TowerSelectorUI`, `BuildHudInfoUI`, `TowerActionUI`, `ActiveAbilityUI`, `RuneForgeUI` y `EnemyHealthBar`) se suscribe a eventos C# en `Start` y se desuscribe estrictamente en `OnDestroy`, eliminando consultas repetitivas en `Update`.
+* **Optimización de memoria y CPU:** Uso de `Physics2D.OverlapCircle` con `ContactFilter2D` y buffers preasignados (`Collider2D[]`) en detección de enemigos (`Tower`), áreas de habilidades (`ActiveAbilityManager`) y validación de cuadrícula (`FreeBuildController`) para garantizar cero recolección de basura (*zero GC Alloc*), prohibición de `GetComponent` o `Find` en bucles continuos, y comprobaciones explícitas de nulidad sobre objetos de Unity.
 
 ### Paquetes de Unity
 
-* **Universal Render Pipeline (URP 2D):** Renderizado 2D optimizado con ordenación por *Sorting Layers* (`Default`, `Gameplay`, `UI_World`).
-* **Input System / Input Manager (Both):** Compatibilidad de lectura simultánea de teclado (`Q-W-E-R`) y puntero de ratón.
+* **Universal Render Pipeline (URP 2D):** Renderizado 2D optimizado con ordenación por *Sorting Layers* (`Default`, `Gameplay`, `UI_World`) y *Y-Sorting* por eje personalizado (`0, 1, 0`).
+* **Input System Package (New):** Configuración exclusiva (`Active Input Handling: Input System Package (New)`) con `InputSystemUIInputModule` en los `EventSystem` de todas las escenas para lectura de teclado y ratón sin avisos de deprecación en Unity 6.
 * **TextMeshPro (TMP):** Renderizado nítido de textos en pantalla.
 * **Unity UI (uGUI):** Gestión de Canvas, Horizontal Layout Groups, Sliders y paneles modales.
 
 ### Guardado de datos
 
-No se requiere persistencia en disco entre sesiones para el prototipo actual; el estado de la partida se reinicia limpiamente mediante `SceneManager.LoadScene`.
+El progreso de campaña (nivel máximo desbloqueado) persiste entre sesiones mediante `PlayerPrefs` a través de la clase estática `LevelProgress.cs` (`HighestUnlockedLevel`), actualizándose automáticamente en `GameManager.TriggerVictory()`. El estado de cada partida en curso se reinicia limpiamente al recargar o cambiar de escena mediante `SceneManager.LoadScene`.
 
 ### Problemas técnicos y soluciones
 
@@ -344,12 +348,15 @@ No se requiere persistencia en disco entre sesiones para el prototipo actual; el
 * **Superposición de renderizado entre escenario y personajes:** Los enemigos quedaban ocultos bajo las baldosas del camino; se resolvió definiendo las capas de ordenación `Default` (terreno) y `Gameplay` (entidades dinámicas) y forzando `Z = 0` en el punto de aparición.
 * **Deformación del componente Slider en barras de vida y temporizadores:** Unity aplica por defecto una textura redondeada (`UISprite`) y márgenes internos pensados para un tirador (*Handle*); se resolvió eliminando el tirador, reseteando los márgenes de `Fill Area` a `0` y trabajando con rangos directos.
 * **Obsolescencia de `OverlapCircleNonAlloc`:** En Unity 6 el método emite advertencia de obsolescencia; se migró a `Physics2D.OverlapCircle` con `ContactFilter2D` manteniendo cero asignaciones de memoria.
-* **Bloqueo de lectura de ratón y alineación de cuadrícula:** En Unity 6 el nuevo paquete de entrada bloqueaba `Input.mousePosition`; se habilitó `Active Input Handling: Both` y se implementó redondeo por coordenadas (`SnapToGrid`) alineado con las baldosas del mapa (`Edit -> Snap All Axes`).
+* **Bloqueo de lectura de ratón y alineación de cuadrícula:** En Unity 6 el nuevo paquete de entrada bloqueaba `Input.mousePosition`; inicialmente se habilitó `Both` y se implementó redondeo por coordenadas (`SnapToGrid`) alineado con las baldosas del mapa (`Edit -> Snap All Axes`), migrando finalmente todos los controles a `UnityEngine.InputSystem`.
 * **Desalineación de animaciones al usar pivotes distintos:** Al crear los clips de caminata de `Enemy_Human_Fast` y `Enemy_Human_Tank` con el pivote en `Center`, las tropas quedaban hundidas respecto al sendero. Se corrigió cambiando el pivote de los fotogramas a `Bottom` en el *Sprite Editor* sin rehacer los clips y reajustando el `Offset Y` del `CircleCollider2D` y la altura de su barra de vida.
 * **Desincronización del 5º hueco de runas entre niveles:** Al ampliar `Panel_RuneForge` a 5 casillas en el Prefab `MainCanvas`, el Nivel 1 mostraba el quinto cuadrado vacío hasta guardar y aplicar correctamente los *overrides* en el Prefab para que `RuneForgeUI` ocultara automáticamente las casillas sobrantes (`i < sequence.Length`).
 * **Lectura de entrada heredada en la Forja de Runas:** Se detectó que `RuneForgeManager.cs` seguía empleando `Input.GetKeyDown`; se migró a `UnityEngine.InputSystem.Keyboard.current` para cumplir con Unity 6 y `AGENTES.md`.
 * **Continuidad de la recompensa al adelantar oleadas:** Para evitar que el oro ofrecido por `Btn_CallWaveEarly` volviera a subir al terminar una oleada activa y entrar en el descanso de `3` segundos, `WaveManager` conserva en `cooldownStartReward` la recompensa restante del tramo anterior y sigue reduciéndola hasta `0`.
 * **Referencias desactualizadas en instancias de `MainCanvas`:** Tras añadir `Panel_MaxTowers` al Prefab y `shortDescription` en `BuildManager`, el Nivel 1 mostraba inicialmente el aviso de límite activo y textos por defecto; se corrigió revirtiendo el *override* local de `Limit Reached Overlay` en `Level_01` y rellenando las descripciones por escena en `BuildManager`.
+* **Aviso de deprecación de `Input Manager` en Unity 6:** Aunque todos los scripts empleaban el paquete *Input System*, la configuración heredada del proyecto mantenía activo el gestor antiguo. Se resolvió cambiando `Active Input Handling` a `Input System Package (New)` en *Project Settings → Player* y verificando `InputSystemUIInputModule` en el `EventSystem` de todas las escenas.
+* **Orientación de proyectiles con punta direccional:** El proyectil de viento del nuevo esbirro básico se desplazaba hacia el enemigo sin girar su sprite. Se añadió rotación física opcional (`rb.MoveRotation` en `FixedUpdate` más alineación inicial en `SetTarget`) con `rotationAngleOffset` configurable en el Inspector para adaptar cualquier ángulo base de sprite.
+* **Desincronización de `Panel_BottomHUD` en `Level_03`:** Al ampliar el Prefab `MainCanvas` a 5 ranuras de torre, los *overrides* locales de `TowerSelectorUI` en la escena `Level_03` impedían actualizar textos y colores hasta revertir el componente al estado del Prefab y verificar el catálogo de `BuildManager`.
 
 ### Errores conocidos
 
@@ -377,7 +384,7 @@ Ningún error bloqueante conocido en la versión actual.
 
 ### 2026-10-23
 
-* **Qué se ha hecho:** Configuración del entorno de desarrollo en Visual Studio Code. Creación de `AGENTS.md` para establecer las directrices de arquitectura y reglas para asistentes de IA, e integración de `.editorconfig` para estandarizar el formato de C#. Configuración de la extensión Continue conectada con la API de Gemini.
+* **Qué se ha hecho:** Configuración del entorno de desarrollo en Visual Studio Code. Creación de `AGENTES.md` para establecer las directrices de arquitectura y reglas para asistentes de IA, e integración de `.editorconfig` para estandarizar el formato de C#. Configuración de la extensión Continue conectada con la API de Gemini.
 * **Problemas surgidos:** Comprender la gestión de claves de API en entornos de usuario del aula y la delimitación de permisos de la IA en scripts de Unity.
 * **Decisiones de diseño:** Se adopta un flujo de trabajo con asistencia en editor sujeto a revisión estricta de código, prohibición de modificar archivos `.meta` externamente y commits previos de respaldo en Git.
 
@@ -482,8 +489,8 @@ Ningún error bloqueante conocido en la versión actual.
   * Implementación de `TowerActionUI.cs` y montaje de `Panel_TowerInspector` en `MainCanvas` para gestionar mejoras y ventas de forma reactiva.
 * **Problemas surgidos:** Posible conflicto entre la tecla `Escape` para cerrar la inspección de una torre y `Escape` para abrir el menú de pausa; se resolvió dando prioridad a `TowerSelectionManager.DeselectTower()` en `GameManager.Update()`.
 * **Decisiones de diseño:**
-* Se centraliza el control de pausa en `GameManager` mediante máquina de estados para impedir que el menú de pausa se superponga a las pantallas de Victoria o Derrota y para bloquear automáticamente la interacción con el tablero y las runas mientras el juego está pausado.
-* Se adelanta la mecánica de mejora y venta de torres al Nivel 1 para enriquecer las decisiones tácticas del jugador con la economía ajustada por runas, devolviendo el 70% de la inversión total (coste base más mejoras) al vender una unidad.
+  * Se centraliza el control de pausa en `GameManager` mediante máquina de estados para impedir que el menú de pausa se superponga a las pantallas de Victoria o Derrota y para bloquear automáticamente la interacción con el tablero y las runas mientras el juego está pausado.
+  * Se adelanta la mecánica de mejora y venta de torres al Nivel 1 para enriquecer las decisiones tácticas del jugador con la economía ajustada por runas, devolviendo el 70% de la inversión total (coste base más mejoras) al vender una unidad.
 
 ### 2026-12-01
 
@@ -494,7 +501,7 @@ Ningún error bloqueante conocido en la versión actual.
   * Ampliación de `TimedEffect.cs` y `Projectile.cs` para que los efectos de impacto sigan el desplazamiento del enemigo golpeado (`followTarget`) centrados en el torso (`followOffset`), y creación de animación fotograma a fotograma (`Animator` sin bucle) para el efecto de invocación `VFX_SummonDark`.
   * Actualización de `Tower.cs` para orientar horizontalmente (`flipX`) a los esbirros hacia su objetivo activo y soporte preparado para animaciones de ataque.
   * Actualización de las secciones 12, 14 y 16 de `Docs/GDD.md`.
-* **Problemas surgidos:** Oclusión bidireccional entre torres y enemigos (Y-Sorting):** Al usar una capa fija superior para las torres, los enemigos que pasaban por debajo quedaban ocultos tras la base de la torre. Se solucionó configurando `Transparency Sort Mode: Custom Axis (0, 1, 0)` en el asset `Renderer2D` de URP e igualando el `Order in Layer` (`2`) en la capa `Gameplay` para torres, enemigos y el Monolito.
+* **Problemas surgidos:** **Oclusión bidireccional entre torres y enemigos (Y-Sorting):** Al usar una capa fija superior para las torres, los enemigos que pasaban por debajo quedaban ocultos tras la base de la torre. Se solucionó configurando `Transparency Sort Mode: Custom Axis (0, 1, 0)` en el asset `Renderer2D` de URP e igualando el `Order in Layer` (`2`) en la capa `Gameplay` para torres, enemigos y el Monolito.
 * **Decisiones de diseño:** Se completan todos los sistemas transversales de *game feel* en la escena y prefabs del Nivel 1 antes de duplicar la estructura base hacia los Niveles 2 y 3, evitando duplicar configuración manual en múltiples escenas.
 
 ### 2026-12-04
@@ -545,7 +552,22 @@ Ningún error bloqueante conocido en la versión actual.
   * Se optó por un mapa híbrido en el Nivel 3 (cruce en X + carril central recto exclusivo para tanques y el Comandante Real) para diferenciar tácticamente el asedio final y potenciar la combinación de *Nova de Hielo* y *Tormenta Ígnea* en el cruce.
   * Se escaló la secuencia de la Forja de Runas de forma progresiva por nivel (4 teclas en Nivel 1, 5 en Nivel 2 y 6 en Nivel 3) y se añadieron atajos de depuración (`F9`/`F10`) en `MainMenu` para facilitar las pruebas y demostración de cualquier nivel.
   * Se mantiene el tamaño de mapa actual (~14×23 casillas) al resultar óptimo para pantalla fija sin movimiento de cámara, controlando el exceso de torres mediante el límite de capacidad arcana (`6 / 8 / 10`), la recarga de runas y futuros obstáculos decorativos en `BlockedZone`.
-    * Se descarta introducir múltiples ventanas de tutorial dentro del Nivel 1 para no cortar el ritmo de juego, priorizando la ayuda viva en `Txt_BuildHint` y reservando los desbloqueos de nuevas torres para los saltos a los Niveles 2 y 3.
+  * Se descarta introducir múltiples ventanas de tutorial dentro del Nivel 1 para no cortar el ritmo de juego, priorizando la ayuda viva en `Txt_BuildHint` y reservando los desbloqueos de nuevas torres para los saltos a los Niveles 2 y 3.
+
+### 2026-12-18
+
+* **Qué se ha hecho:**
+  * Configuración completa del proyecto en entorno portátil mediante clonado del repositorio Git y eliminación del aviso de deprecación de `Input Manager` activando exclusivamente `Input System Package (New)` en *Project Settings* y verificando `InputSystemUIInputModule` en todas las escenas.
+  * Implementación del sistema de quemadura en el tiempo (`ApplyBurn`) en `EnemyHealth.cs` y combinación de tintes visuales (hielo + fuego simultáneos) en `EnemyMovement.cs`.
+  * Ampliación de `Projectile.cs` con efectos opcionales de ralentización y quemadura, además de rotación direccional física hacia el objetivo (`rotateTowardsTarget` y `rotationAngleOffset`) para el nuevo proyectil de viento.
+  * Creación de los dos nuevos esbirros desbloqueables (**Glacial** en `Level_02` e **Ígneo** en `Level_03`), reasignando la torre de fuego anterior al rol Ígneo y creando el nuevo esbirro Básico de viento.
+  * Adaptación de `TowerSelectorUI.cs` y `Panel_BottomHUD` en el Prefab `MainCanvas` para mostrar los 5 esbirros en formato compacto con bloqueo visual progresivo (`Panel_Lock`) y actualización de los textos informativos en `LevelIntroUI` de los tres niveles.
+* **Problemas surgidos:**
+  * El nuevo proyectil direccional de viento no orientaba la punta hacia su objetivo; se añadió rotación opcional en `Projectile.cs` con desplazamiento angular configurable.
+  * `Panel_BottomHUD` no aplicaba textos ni colores en `Level_03` por desincronización de *overrides* respecto al Prefab `MainCanvas`.
+* **Decisiones de diseño:**
+  * Se reserva la creación de las animaciones de impacto del nuevo esbirro Básico (viento) y del esbirro Glacial para la fase de pulido visual y animaciones, manteniendo el foco en cerrar primero las mecánicas y unidades de la campaña.
+  * Se mantiene visible el catálogo completo de 5 esbirros desde el Nivel 1 con candados visuales para conservar coherencia con `Panel_Abilities` y comunicar la progresión al jugador.
 
 ### AAAA-MM-DD
 

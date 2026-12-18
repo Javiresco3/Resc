@@ -109,6 +109,15 @@ MonoBehaviour:
   speed: 5
   damage: 5
   hitDistance: 0.15
+  rotateTowardsTarget: 1
+  rotationAngleOffset: 0
+  applySlow: 0
+  slowMultiplier: 0.55
+  slowDuration: 2.5
+  applyBurn: 0
+  burnDamagePerTick: 1
+  burnTickInterval: 0.8
+  burnDuration: 3.2
   hitEffectPrefab: {fileID: 8995442405325879348, guid: ceca207e67dc7db4498e380d553d87bf, type: 3}
 --- !u!50 &4584545070824435408
 Rigidbody2D:

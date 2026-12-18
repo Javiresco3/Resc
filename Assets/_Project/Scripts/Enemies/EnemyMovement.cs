@@ -15,14 +15,16 @@ public class EnemyMovement : MonoBehaviour
     [Tooltip("Marca esta casilla si el sprite original de la textura mira hacia la derecha.")]
     [SerializeField] private bool facesRightByDefault = true;
 
-    [Header("Estados Alterados (Ralentización)")]
+    [Header("Estados Alterados (Tintes Visuales)")]
     [SerializeField] private Color slowedTintColor = new Color(0.55f, 0.85f, 1f, 1f);
+    [SerializeField] private Color burnTintColor = new Color(1f, 0.45f, 0.2f, 1f);
 
     private int currentWaypointIndex = 0;
     private Transform currentTarget;
     private float slowMultiplier = 1f;
     private float slowTimer = 0f;
     private bool isSlowed = false;
+    private bool isBurning = false;
     private Color originalColor = Color.white;
 
     private void Awake()
@@ -82,6 +84,7 @@ public class EnemyMovement : MonoBehaviour
     }
 
     public bool IsSlowed => isSlowed;
+    public bool IsBurning => isBurning;
 
     public void SetPath(WaypointPath path)
     {
@@ -115,10 +118,18 @@ public class EnemyMovement : MonoBehaviour
             isSlowed = true;
         }
 
-        if (spriteRenderer != null)
+        RefreshVisualTint();
+    }
+
+    public void SetBurningVisual(bool burning)
+    {
+        if (isBurning == burning)
         {
-            spriteRenderer.color = slowedTintColor;
+            return;
         }
+
+        isBurning = burning;
+        RefreshVisualTint();
     }
 
     private void UpdateSlowState()
@@ -134,11 +145,32 @@ public class EnemyMovement : MonoBehaviour
             isSlowed = false;
             slowMultiplier = 1f;
             slowTimer = 0f;
+            RefreshVisualTint();
+        }
+    }
 
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = originalColor;
-            }
+    private void RefreshVisualTint()
+    {
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+
+        if (isSlowed && isBurning)
+        {
+            spriteRenderer.color = Color.Lerp(slowedTintColor, burnTintColor, 0.5f);
+        }
+        else if (isSlowed)
+        {
+            spriteRenderer.color = slowedTintColor;
+        }
+        else if (isBurning)
+        {
+            spriteRenderer.color = burnTintColor;
+        }
+        else
+        {
+            spriteRenderer.color = originalColor;
         }
     }
 

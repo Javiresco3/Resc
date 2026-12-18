@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3411295740005125646}
   - component: {fileID: 4584545070824435408}
   m_Layer: 0
-  m_Name: Projctile_Magic
+  m_Name: Projctile_Basic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3457449131224333571, guid: f363bd1a34e88e747a59173f2dfb00e7, type: 3}
+  m_Sprite: {fileID: -8321102221490951993, guid: 7f6d74518aa2df140b8102335d301e5a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -109,7 +109,16 @@ MonoBehaviour:
   speed: 8
   damage: 1
   hitDistance: 0.15
-  hitEffectPrefab: {fileID: 8995442405325879348, guid: 69c9136a4d4be184893fec9a7ce176d6, type: 3}
+  rotateTowardsTarget: 1
+  rotationAngleOffset: 0
+  applySlow: 0
+  slowMultiplier: 0.55
+  slowDuration: 2.5
+  applyBurn: 0
+  burnDamagePerTick: 1
+  burnTickInterval: 0.8
+  burnDuration: 3.2
+  hitEffectPrefab: {fileID: 0}
 --- !u!50 &4584545070824435408
 Rigidbody2D:
   serializedVersion: 5

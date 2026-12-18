@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class TowerSelectorUI : MonoBehaviour
@@ -10,10 +11,12 @@ public class TowerSelectorUI : MonoBehaviour
         [SerializeField] private Button button;
         [SerializeField] private Image backgroundImage;
         [SerializeField] private TMP_Text labelText;
+        [SerializeField] private GameObject lockOverlay;
 
         public Button Button => button;
         public Image BackgroundImage => backgroundImage;
         public TMP_Text LabelText => labelText;
+        public GameObject LockOverlay => lockOverlay;
     }
 
     [Header("Botones de Selección (Orden igual a BuildManager)")]
@@ -22,10 +25,12 @@ public class TowerSelectorUI : MonoBehaviour
     [Header("Colores de Estado")]
     [SerializeField] private Color selectedColor = new Color(0.35f, 0.75f, 0.35f, 1f);
     [SerializeField] private Color normalColor = new Color(0.18f, 0.16f, 0.24f, 0.95f);
+    [SerializeField] private Color lockedColor = new Color(0.12f, 0.12f, 0.15f, 0.9f);
 
     [Header("Referencias")]
     [SerializeField] private BuildManager buildManager;
 
+    private UnityAction[] cachedListeners;
     private bool isSubscribed = false;
 
     private void Awake()
@@ -35,13 +40,17 @@ public class TowerSelectorUI : MonoBehaviour
             return;
         }
 
+        cachedListeners = new UnityAction[buttonSlots.Length];
+
         for (int i = 0; i < buttonSlots.Length; i++)
         {
             TowerButtonSlot slot = buttonSlots[i];
             if (slot != null && slot.Button != null)
             {
                 int capturedIndex = i;
-                slot.Button.onClick.AddListener(() => HandleButtonClicked(capturedIndex));
+                UnityAction action = () => HandleButtonClicked(capturedIndex);
+                cachedListeners[i] = action;
+                slot.Button.onClick.AddListener(action);
             }
         }
     }
@@ -54,7 +63,7 @@ public class TowerSelectorUI : MonoBehaviour
         }
 
         SubscribeToEvents();
-        RefreshLabels();
+        RefreshSlots();
 
         if (buildManager != null)
         {
@@ -66,14 +75,13 @@ public class TowerSelectorUI : MonoBehaviour
     {
         UnsubscribeFromEvents();
 
-        if (buttonSlots != null)
+        if (buttonSlots != null && cachedListeners != null)
         {
             for (int i = 0; i < buttonSlots.Length; i++)
             {
-                TowerButtonSlot slot = buttonSlots[i];
-                if (slot != null && slot.Button != null)
+                if (buttonSlots[i] != null && buttonSlots[i].Button != null && cachedListeners[i] != null)
                 {
-                    slot.Button.onClick.RemoveAllListeners();
+                    buttonSlots[i].Button.onClick.RemoveListener(cachedListeners[i]);
                 }
             }
         }
@@ -109,7 +117,7 @@ public class TowerSelectorUI : MonoBehaviour
         }
     }
 
-    private void RefreshLabels()
+    private void RefreshSlots()
     {
         if (buildManager == null || buildManager.AvailableTowers == null || buttonSlots == null)
         {
@@ -117,16 +125,31 @@ public class TowerSelectorUI : MonoBehaviour
         }
 
         BuildManager.TowerBlueprint[] towers = buildManager.AvailableTowers;
-        int count = Mathf.Min(buttonSlots.Length, towers.Length);
 
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < buttonSlots.Length; i++)
         {
             TowerButtonSlot slot = buttonSlots[i];
-            BuildManager.TowerBlueprint blueprint = towers[i];
-
-            if (slot != null && slot.LabelText != null && blueprint != null)
+            if (slot == null)
             {
-                slot.LabelText.text = $"{blueprint.TowerName}\n({blueprint.Cost} oro)";
+                continue;
+            }
+
+            bool hasBlueprint = i < towers.Length && towers[i] != null;
+            bool isUnlocked = hasBlueprint && towers[i].IsUnlocked;
+
+            if (slot.Button != null)
+            {
+                slot.Button.interactable = isUnlocked;
+            }
+
+            if (slot.LockOverlay != null)
+            {
+                slot.LockOverlay.SetActive(!isUnlocked);
+            }
+
+            if (slot.LabelText != null && hasBlueprint)
+            {
+                slot.LabelText.text = $"{towers[i].TowerName}\n({towers[i].Cost})";
             }
         }
     }
@@ -138,10 +161,23 @@ public class TowerSelectorUI : MonoBehaviour
             return;
         }
 
+        BuildManager.TowerBlueprint[] towers = buildManager != null ? buildManager.AvailableTowers : null;
+
         for (int i = 0; i < buttonSlots.Length; i++)
         {
             TowerButtonSlot slot = buttonSlots[i];
-            if (slot != null && slot.BackgroundImage != null)
+            if (slot == null || slot.BackgroundImage == null)
+            {
+                continue;
+            }
+
+            bool isUnlocked = towers != null && i < towers.Length && towers[i] != null && towers[i].IsUnlocked;
+
+            if (!isUnlocked)
+            {
+                slot.BackgroundImage.color = lockedColor;
+            }
+            else
             {
                 slot.BackgroundImage.color = (i == selectedIndex) ? selectedColor : normalColor;
             }
