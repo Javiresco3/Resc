@@ -582,12 +582,19 @@ Ningún error bloqueante conocido en la versión actual.
   * Creación de 6 nuevos prefabs de enemigos en `Assets/_Project/Prefabs/Enemies/` completando el plantel de 10 variantes: **Milicia rural** en `Level_01` (añadiendo `Enemy_Human_Tank_L1` como Herrero), **Ejército regular** en `Level_02` (`Enemy_Human_Basic_L2` Soldado de acero y `Enemy_Human_Fast_L2` Cazador encapuchado junto al `Enemy_Human_Tank` blindado) y **Guardia Real** en `Level_03` (`Enemy_Human_Basic_L3` Caballero de capa roja, `Enemy_Human_Fast_L3` Caballero ligero verde y `Enemy_Human_Tank_L3` Caballero gigante de capa roja, liderados por `Enemy_Human_Boss` con armadura dorada).
   * Sustitución de los prefabs asignados en cada `EnemyGroup` del componente `WaveManager` en las escenas `Level_01`, `Level_02` y `Level_03`.
   * Mejora en `Projectile.cs` para cachear el `Collider2D` del objetivo en `SetTarget()` y apuntar dinámicamente al centro del torso (`bounds.center`) en `FixedUpdate`, reajustando el `Offset Y` de los `CircleCollider2D` y la altura de las barras de vida en los prefabs de enemigos.
+  * Verificación en Play Mode del comportamiento de los 10 prefabs de enemigos, las barras de vida sobre la cabeza y el impacto de proyectiles al centro del torso en los tres niveles.
+  * Configuración del encuadre fijo en `1920x1080` (`16:9`) y modo *Play Maximized* en el entorno portátil para previsualizar el mapa sin deformaciones respecto a `Main Camera`.
+  * Primera pasada de decoración y colocación de obstáculos estratégicos en `Level_01` con assets de Pipoya: perímetro boscoso de encuadre, rocas y troncos en la capa `BlockedZone` para restringir casillas construibles y detalles de flores sin colisión en el terreno transitable/construible.
 * **Problemas surgidos:**
   * En la primera prueba en Play Mode, la barra de vida aparecía en medio del sprite de los nuevos enemigos porque varios fotogramas de los spritesheets conservaban el pivote en `Center` en lugar de `Bottom`; se corrigió en el *Sprite Editor* y se reajustó el `Canvas` de vida.
   * Al usar pivote `Bottom`, los proyectiles apuntaban a los pies (`target.position`); se resolvió apuntando al centro del `Collider2D` cacheado en `Projectile.cs` manteniendo cero asignaciones en `FixedUpdate`.
+  * En la pantalla del portátil, la ventana *Game* en `Free Aspect` estrechaba la vista y alteraba el área visible del mapa respecto a la cámara; se resolvió fijando la resolución en `1920x1080` (`16:9`).
+  * Al probar inicialmente un `Grid` con `Tilemap` para decorar `Level_01`, arrastrar objetos individuales dentro del `Tilemap` no aplicaba ajuste automático de `1x1`; se descartó mezclar sistemas y se activó *Grid Snapping* (`1x1`) en la ventana *Scene* siguiendo el formato original del mapa.
+  * Durante la revisión visual de `Level_01` se detectaron detalles pendientes para la siguiente sesión: texturas de Pipoya con filtrado borroso, ligera sobrecarga de árboles en el interior de la serpentina, bajo contraste del texto `Txt_Wave` y botones intermedios de `Panel_BottomHUD` sin texto visible.
 * **Decisiones de diseño:**
   * Se descartan los sprites con proporciones distintas al estándar del resto del plantel (personajes de cabeza sobredimensionada) y civiles sin perfil combatiente para preservar la coherencia visual.
   * Se mantiene una identidad cromática y de silueta constante por rol en los tres niveles (tonos verdes para exploradores rápidos y mayor corpulencia/armadura para tanques), escalando el equipamiento de tela y cuero (Nivel 1) a acero (Nivel 2) y capas rojas con armadura dorada (Nivel 3).
+  * Se mantiene el montaje de decoración por objetos individuales con *Grid Snapping* (`1x1`), separados en elementos puramente visuales sin colisión (`Default`) y obstáculos sólidos en capa `BlockedZone`, para conservar coherencia con el resto del escenario sin rehacer los mapas sobre `Tilemaps`.
 
 ### AAAA-MM-DD
 
