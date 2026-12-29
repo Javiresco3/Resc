@@ -200,7 +200,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.5}
+  m_AnchoredPosition: {x: 0, y: 1.35}
   m_SizeDelta: {x: 1, y: 0.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &5669328848525009777
@@ -391,7 +391,7 @@ GameObject:
   - component: {fileID: -4285182302437003030}
   - component: {fileID: 4904259313777052974}
   m_Layer: 6
-  m_Name: Enemy_Human_Basic
+  m_Name: Enemy_Human_Basic_L2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -462,7 +462,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -242600612277430007, guid: aadee443dd0ef2b4186b6d81279cf6e9, type: 3}
+  m_Sprite: {fileID: -8511342749017015993, guid: 756f2d2422e8a804687fa7019db530bf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -491,6 +491,8 @@ MonoBehaviour:
   damageToBase: 1
   spriteRenderer: {fileID: 5488417848747543298}
   facesRightByDefault: 1
+  slowedTintColor: {r: 0.55, g: 0.85, b: 1, a: 1}
+  burnTintColor: {r: 1, g: 0.45, b: 0.2, a: 1}
 --- !u!114 &-8256819825065126703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -566,7 +568,7 @@ Animator:
   m_GameObject: {fileID: 8066333857899863390}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: abf554556decdad4dad50db956669c71, type: 2}
+  m_Controller: {fileID: 9100000, guid: 55320c0ee5e08ed448d972640cb3092b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

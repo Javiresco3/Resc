@@ -85,7 +85,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.99
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -200,7 +200,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.555}
+  m_AnchoredPosition: {x: 0, y: 1.4}
   m_SizeDelta: {x: 1, y: 0.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &5669328848525009777
@@ -388,10 +388,10 @@ GameObject:
   - component: {fileID: 8605340769892146058}
   - component: {fileID: -8256819825065126703}
   - component: {fileID: 1985372673273483756}
-  - component: {fileID: 8791246425844066795}
-  - component: {fileID: 2370895796750424347}
+  - component: {fileID: -4285182302437003030}
+  - component: {fileID: 4904259313777052974}
   m_Layer: 6
-  m_Name: Enemy_Human_Fast
+  m_Name: Enemy_Human_Basic_L3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -462,7 +462,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -288125318063062823, guid: 0fbc3b460a191a743b07c5679ca9a5e3, type: 3}
+  m_Sprite: {fileID: -1475376915194719022, guid: 356aebe6c9f268549b9ba89e8a41f474, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -486,11 +486,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   targetPath: {fileID: 0}
-  moveSpeed: 3.8
+  moveSpeed: 2.2
   reachThreshold: 0.05
   damageToBase: 1
   spriteRenderer: {fileID: 5488417848747543298}
   facesRightByDefault: 1
+  slowedTintColor: {r: 0.55, g: 0.85, b: 1, a: 1}
+  burnTintColor: {r: 1, g: 0.45, b: 0.2, a: 1}
 --- !u!114 &-8256819825065126703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503,8 +505,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f3a8483b51f8094f842e3654b489b13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 4
-  goldReward: 4
+  maxHealth: 6
+  goldReward: 5
 --- !u!58 &1985372673273483756
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -539,9 +541,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.75}
+  m_Offset: {x: 0, y: 0.65}
   m_Radius: 0.9375
---- !u!114 &8791246425844066795
+--- !u!114 &-4285182302437003030
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -556,7 +558,7 @@ MonoBehaviour:
   targetRenderer: {fileID: 0}
   flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   flashDuration: 0.08
---- !u!95 &2370895796750424347
+--- !u!95 &4904259313777052974
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -566,7 +568,7 @@ Animator:
   m_GameObject: {fileID: 8066333857899863390}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e38f460384463ce4aa08c2b51921a26f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 8c0e6437d64f0d34086dda3f18c79dcf, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

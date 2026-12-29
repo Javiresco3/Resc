@@ -29,6 +29,7 @@ public class Projectile : MonoBehaviour
 
     private Rigidbody2D rb;
     private Transform target;
+    private Collider2D targetCollider;
     private int totalDamage;
 
     private void Awake()
@@ -47,7 +48,7 @@ public class Projectile : MonoBehaviour
         }
 
         Vector2 currentPos = rb.position;
-        Vector2 targetPos = target.position;
+        Vector2 targetPos = GetTargetAimPosition();
         Vector2 nextPos = Vector2.MoveTowards(currentPos, targetPos, speed * Time.fixedDeltaTime);
 
         RotateTowards(targetPos, false);
@@ -62,17 +63,34 @@ public class Projectile : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
+        targetCollider = null;
 
-        if (target != null && rb != null)
+        if (target != null)
         {
-            // Orientación instantánea al aparecer para evitar un fotograma sin rotar
-            RotateTowards(target.position, true);
+            target.TryGetComponent(out targetCollider);
+
+            if (rb != null)
+            {
+                // Orientación instantánea al aparecer para evitar un fotograma sin rotar
+                RotateTowards(GetTargetAimPosition(), true);
+            }
         }
     }
 
     public void AddBonusDamage(int bonusDamage)
     {
         totalDamage = Mathf.Max(1, damage + bonusDamage);
+    }
+
+    private Vector2 GetTargetAimPosition()
+    {
+        // Usa el centro real del collider si está activo para apuntar al torso y respetar la escala del enemigo
+        if (targetCollider != null && targetCollider.enabled)
+        {
+            return targetCollider.bounds.center;
+        }
+
+        return target != null ? (Vector2)target.position : rb.position;
     }
 
     private void RotateTowards(Vector2 targetPos, bool immediate)
@@ -107,7 +125,8 @@ public class Projectile : MonoBehaviour
         {
             if (hitEffectPrefab != null)
             {
-                Vector3 effectPos = new Vector3(target.position.x, target.position.y, 0f);
+                Vector2 aimPos = GetTargetAimPosition();
+                Vector3 effectPos = new Vector3(aimPos.x, aimPos.y, 0f);
                 GameObject effectInstance = Instantiate(hitEffectPrefab, effectPos, Quaternion.identity);
 
                 if (effectInstance.TryGetComponent(out TimedEffect timedEffect))

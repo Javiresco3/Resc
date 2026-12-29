@@ -391,7 +391,7 @@ GameObject:
   - component: {fileID: 3818317021758994071}
   - component: {fileID: 4186034767957188512}
   m_Layer: 6
-  m_Name: Enemy_Human_Tank
+  m_Name: Enemy_Human_Tank_L3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -462,7 +462,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4683159527671846743, guid: afb488f5b7ab0a6409a458e04056352d, type: 3}
+  m_Sprite: {fileID: -8207311999726303014, guid: 75da0e279b9e2dc4ebaa93f200fd1484, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -492,6 +492,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5488417848747543298}
   facesRightByDefault: 1
   slowedTintColor: {r: 0.55, g: 0.85, b: 1, a: 1}
+  burnTintColor: {r: 1, g: 0.45, b: 0.2, a: 1}
 --- !u!114 &-8256819825065126703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -540,8 +541,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.9375}
-  m_Radius: 0.9375
+  m_Offset: {x: 0, y: 0.8}
+  m_Radius: 1.3
 --- !u!114 &3818317021758994071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,7 +568,7 @@ Animator:
   m_GameObject: {fileID: 8066333857899863390}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d9275d0626b00234c95ff4b80e99039b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 7d3c09bc6c62f7b498ef5167922731c6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

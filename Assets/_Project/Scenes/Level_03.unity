@@ -19635,17 +19635,17 @@ MonoBehaviour:
   waves:
   - waveName: 'Oleada 1: Tres Frentes'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: fc7218333eb6a454098db7daf11df72f, type: 3}
       count: 5
       spawnInterval: 1.3
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: fc7218333eb6a454098db7daf11df72f, type: 3}
       count: 5
       spawnInterval: 1.3
       delayBeforeGroup: 1
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: fc7218333eb6a454098db7daf11df72f, type: 3}
       count: 3
       spawnInterval: 1.6
       delayBeforeGroup: 3
@@ -19653,17 +19653,17 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: 'Oleada 2: Cruce Veloz'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 6
       spawnInterval: 0.85
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 6
       spawnInterval: 0.85
       delayBeforeGroup: 0.5
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 2
       spawnInterval: 3
       delayBeforeGroup: 2
@@ -19671,17 +19671,17 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: 'Oleada 3: Vanguardia Real'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 3
       spawnInterval: 2.6
       delayBeforeGroup: 0
       overridePath: {fileID: 877400231}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: fc7218333eb6a454098db7daf11df72f, type: 3}
       count: 7
       spawnInterval: 0.95
       delayBeforeGroup: 1
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 7
       spawnInterval: 0.75
       delayBeforeGroup: 2.5
@@ -19689,17 +19689,17 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: 'Oleada 4: Tenaza Blindada'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 3
       spawnInterval: 2.5
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 3
       spawnInterval: 2.5
       delayBeforeGroup: 0.8
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 8
       spawnInterval: 0.65
       delayBeforeGroup: 2.5
@@ -19707,17 +19707,17 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: 'Oleada 5: Antesala del Caos'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 4
       spawnInterval: 2.3
       delayBeforeGroup: 0
       overridePath: {fileID: 877400231}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 9
       spawnInterval: 0.6
       delayBeforeGroup: 1.5
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: fc7218333eb6a454098db7daf11df72f, type: 3}
       count: 10
       spawnInterval: 0.75
       delayBeforeGroup: 1.5
@@ -19730,17 +19730,17 @@ MonoBehaviour:
       spawnInterval: 1
       delayBeforeGroup: 2
       overridePath: {fileID: 877400231}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 1febdfe7b8a08be4daf9b576d1464a2d, type: 3}
       count: 3
       spawnInterval: 2.8
       delayBeforeGroup: 0
       overridePath: {fileID: 877400231}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 8
       spawnInterval: 0.7
       delayBeforeGroup: 3
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b502c53f6bf713243a213fa2b14d351b, type: 3}
       count: 8
       spawnInterval: 0.7
       delayBeforeGroup: 3

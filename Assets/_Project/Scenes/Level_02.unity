@@ -19258,12 +19258,12 @@ MonoBehaviour:
   waves:
   - waveName: 'Oleada 1: Vanguardia Dividida'
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 4
       spawnInterval: 1.4
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 3
       spawnInterval: 1.6
       delayBeforeGroup: 2.5
@@ -19271,12 +19271,12 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: "Oleada 2: Incursi\xF3n Veloz"
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 5
       spawnInterval: 1.2
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 10055945b74c7e9489ca88ed16f10de5, type: 3}
       count: 5
       spawnInterval: 0.85
       delayBeforeGroup: 1.5
@@ -19289,12 +19289,12 @@ MonoBehaviour:
       spawnInterval: 3.2
       delayBeforeGroup: 0
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 6
       spawnInterval: 1.1
       delayBeforeGroup: 1
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 10055945b74c7e9489ca88ed16f10de5, type: 3}
       count: 4
       spawnInterval: 0.9
       delayBeforeGroup: 5
@@ -19312,12 +19312,12 @@ MonoBehaviour:
       spawnInterval: 3
       delayBeforeGroup: 1.5
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 10055945b74c7e9489ca88ed16f10de5, type: 3}
       count: 6
       spawnInterval: 0.75
       delayBeforeGroup: 3.5
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 5
       spawnInterval: 1
       delayBeforeGroup: 4
@@ -19335,12 +19335,12 @@ MonoBehaviour:
       spawnInterval: 2.8
       delayBeforeGroup: 1
       overridePath: {fileID: 1644090955}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 1956f2bda005cde45a98f2c54efd8014, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 10055945b74c7e9489ca88ed16f10de5, type: 3}
       count: 8
       spawnInterval: 0.65
       delayBeforeGroup: 3
       overridePath: {fileID: 752273225}
-    - enemyPrefab: {fileID: 8605340769892146058, guid: c6529eae09e6b834881d9afa48428534, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: b297d327bd411814b9aec3d1f5244f8c, type: 3}
       count: 8
       spawnInterval: 0.85
       delayBeforeGroup: 2.5

@@ -74,9 +74,9 @@ Defender el monolito arcano situado al final del sendero evitando que las tropas
 
 ### Progresión
 
-* **Nivel 1:** Sendero de pradera abierta, invasores humanos básicos, runas de 4 teclas, capacidad para 6 esbirros y las 3 invocaciones iniciales (Básico, Cazador y Tótem/Gólem).
-* **Nivel 2:** Caminos bifurcados con terreno corrupto, tropas más resistentes, runas de 5 teclas, capacidad para 8 esbirros, desbloqueo del Esbirro Glacial (ralentización) y la habilidad activa **Nova de Hielo** (`Tecla 1`).
-* **Nivel 3:** Mapa híbrido de triple acceso (cruce en "X" más avenida central recta), asalto masivo encabezado por el **Comandante Real** (jefe final), runas de 6 teclas, capacidad para 10 esbirros, desbloqueo del Esbirro Ígneo (quemadura continua) y la habilidad activa **Tormenta Ígnea** (`Tecla 2`).
+* **Nivel 1:** Sendero de pradera abierta frente a la **milicia rural** (milicianos, exploradores y herreros pesados), runas de 4 teclas, capacidad para 6 esbirros y las 3 invocaciones iniciales (Básico, Cazador y Tótem/Gólem).
+* **Nivel 2:** Caminos bifurcados con terreno corrupto frente al **ejército regular** (soldados de acero, cazadores encapuchados y caballeros blindados), runas de 5 teclas, capacidad para 8 esbirros, desbloqueo del Esbirro Glacial (ralentización) y la habilidad activa **Nova de Hielo** (`Tecla 1`).
+* **Nivel 3:** Mapa híbrido de triple acceso (cruce en "X" más avenida central recta), asalto masivo de la **Guardia Real** (caballeros de capa roja, caballeros ligeros y caballeros gigantes) encabezado por el **Comandante Real** (jefe final), runas de 6 teclas, capacidad para 10 esbirros, desbloqueo del Esbirro Ígneo (quemadura continua) y la habilidad activa **Tormenta Ígnea** (`Tecla 2`).
 
 ---
 
@@ -148,10 +148,12 @@ Al iniciar cada nivel se despliega un panel introductorio modal (`Panel_LevelInt
 
 ### Enemigos y obstáculos
 
-* **Soldado Humano Básico (`Enemy_Human_Basic`):** Infantería estándar que avanza siguiendo la ruta marcada por waypoints (`WaypointPath`), orientando su sprite horizontalmente (`flipX`). Posee **6 puntos de vida**, velocidad media (`2.2`), inflige **1 punto de daño** al Monolito si llega al final y otorga **5 recursos** al ser abatido.
-* **Explorador Humano Rápido (`Enemy_Human_Fast`):** Unidad ligera de alta velocidad (`3.8`) y baja resistencia (**4 puntos de vida**), diseñada para avanzar en pelotones compactos y rebasar defensas ocupadas. Inflige **1 punto de daño** al Monolito y otorga **4 recursos** al ser derrotada.
-* **Caballero Pesado (`Enemy_Human_Tank`):** Tropa blindada de avance lento (`1.2`) y gran resistencia (**25 puntos de vida**). Encabeza las formaciones avanzadas como escudo frente a las torres con fijación de objetivo, inflige **3 puntos de daño** al Monolito si alcanza la meta y otorga **15 recursos** al ser eliminada.
-* **Comandante Real (`Enemy_Human_Boss`):** Jefe final del **Nivel 3** que lidera el asalto por la avenida central recta (`WaypointPath_Center`) en la oleada 6. Presenta mayor escala (`1.45x`), avance implacable (`0.85`), **90 puntos de vida**, recompensa de **50 recursos** e inflige **10 puntos de daño** al Monolito (derrota inmediata si alcanza el objetivo).
+Las tropas humanas invasoras se estructuran en **4 arquetipos tácticos** cuya apariencia evoluciona visualmente a lo largo de la campaña (de milicia rural en el Nivel 1 a ejército regular en el Nivel 2 y Guardia Real en el Nivel 3) para reforzar la narrativa sin alterar la lectura inmediata de su rol en combate:
+
+* **Infantería Básica (`Enemy_Human_Basic`, `Enemy_Human_Basic_L2`, `Enemy_Human_Basic_L3`):** Tropas estándar que avanzan siguiendo la ruta marcada por waypoints (`WaypointPath`), orientando su sprite horizontalmente (`flipX`). Poseen **6 puntos de vida**, velocidad media (`2.2`), infligen **1 punto de daño** al Monolito si llegan al final y otorgan **5 recursos** al ser abatidas. Evolucionan visualmente de **Miliciano** (Nivel 1) a **Soldado de acero** (Nivel 2) y **Caballero de capa roja** (Nivel 3).
+* **Explorador Rápido (`Enemy_Human_Fast`, `Enemy_Human_Fast_L2`, `Enemy_Human_Fast_L3`):** Unidades ligeras de alta velocidad (`3.8`) y baja resistencia (**4 puntos de vida**), diseñadas para avanzar en pelotones compactos y rebasar defensas ocupadas. Infligen **1 punto de daño** al Monolito y otorgan **4 recursos** al ser derrotadas. Mantienen identidad visual en tonos verdes a lo largo de la campaña: **Explorador / Ranger** (Nivel 1), **Cazador encapuchado** (Nivel 2) y **Caballero ligero verde** (Nivel 3).
+* **Unidad Pesada / Tanque (`Enemy_Human_Tank_L1`, `Enemy_Human_Tank`, `Enemy_Human_Tank_L3`):** Tropas pesadas de avance lento (`1.2`) y gran resistencia (**25 puntos de vida**). Encabezan las formaciones avanzadas como escudo frente a las torres con fijación de objetivo, infligen **3 puntos de daño** al Monolito si alcanzan la meta y otorgan **15 recursos** al ser eliminadas. Evolucionan visualmente de **Herrero** (Nivel 1) a **Caballero blindado** (Nivel 2) y **Caballero gigante de capa roja** (Nivel 3).
+* **Comandante Real (`Enemy_Human_Boss`):** Jefe final del **Nivel 3** con armadura dorada que lidera el asalto por la avenida central recta (`WaypointPath_Center`) en la oleada 6. Presenta mayor escala (`1.45x`), avance implacable (`0.85`), **90 puntos de vida**, recompensa de **50 recursos** e inflige **10 puntos de daño** al Monolito (derrota inmediata si alcanza el objetivo).
 
 ## 9. Interfaz y flujo de pantallas
 
@@ -243,6 +245,7 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 * **Previsualización cromática en cuadrícula:** Al desplazar el cursor sobre el terreno (`FreeBuildController`), un indicador visual se encaja automáticamente en la baldosa (`1x1`) bajo el ratón y se tiñe de verde si la casilla está libre, hay capacidad arcana y saldo suficiente, o de rojo en caso contrario; se oculta automáticamente al apuntar habilidades o inspeccionar torres.
 * **Feedback de Forja de Runas:** Cada pulsación correcta oscurece el nodo rúnico completado, el éxito otorga recursos inmediatos con recarga verde de `2s` y el fallo tiñe de rojo las casillas durante los `2.5s` de bloqueo.
 * **Fijación de objetivo (*Target Lock*) y orientación:** Las torres mantienen el foco sobre un mismo enemigo hasta abatirlo o hasta que abandona su radio de alcance, volteando su sprite horizontalmente (`flipX`) hacia el objetivo al igual que los enemigos según su sentido de marcha.
+* Ciclos de caminata animados (`Animator` + `AnimatorController` en bucle) en los 10 prefabs de tropas humanas de la campaña (3 niveles visuales por arquetipo más el Comandante Real), con velocidad de reproducción escalada según la rapidez de cada unidad y pivote unificado en `Bottom`.
 
 ## 13. Recursos de terceros
 
@@ -276,7 +279,7 @@ Cámara ortográfica fija encuadrando la totalidad del sendero, las casillas con
 | `BaseHealth.cs` | Singleton del Monolito, gestión del daño recibido y disparo de eventos de fin de partida (`Action`). |
 | `BaseHealthUI.cs` | Suscripción a eventos de salud para actualización reactiva del texto TextMeshPro sin sobrecargar el bucle `Update`. |
 | `Tower.cs` | Detección perimetral de enemigos en rango mediante `Physics2D.OverlapCircle` con `ContactFilter2D` (sin asignación de memoria), orientación horizontal hacia el objetivo, progresión de mejoras y control de cadencia de disparo. |
-| `Projectile.cs` | Movimiento físico cinemático en `FixedUpdate` (`Rigidbody2D`), persecución hacia el objetivo asignado, rotación opcional (`rotateTowardsTarget` + `rotationAngleOffset`) y aplicación modular de daño, ralentización y quemadura al impactar. |
+| `Projectile.cs` | Movimiento físico cinemático en `FixedUpdate` (`Rigidbody2D`), persecución hacia el torso del objetivo cacheando su `Collider2D` (`bounds.center`), rotación opcional (`rotateTowardsTarget` + `rotationAngleOffset`) y aplicación modular de daño, ralentización y quemadura al impactar. |
 | `EnemyHealth.cs` | Control de puntos de vida del enemigo, recepción de impactos de proyectiles, daño periódico por quemadura (`ApplyBurn`) con refresco de duración y destrucción controlada con eventos. |
 | `EnemyHealthBar.cs` | Vinculación reactiva del Slider de salud en espacio de mundo (*World Space*) mediante eventos desacoplados, sin llamadas en bucle `Update`. |
 | `EconomyManager.cs` | Gestión centralizada de recursos (oro), validación de transacciones y disparo de eventos de saldo. |
@@ -357,6 +360,8 @@ El progreso de campaña (nivel máximo desbloqueado) persiste entre sesiones med
 * **Aviso de deprecación de `Input Manager` en Unity 6:** Aunque todos los scripts empleaban el paquete *Input System*, la configuración heredada del proyecto mantenía activo el gestor antiguo. Se resolvió cambiando `Active Input Handling` a `Input System Package (New)` en *Project Settings → Player* y verificando `InputSystemUIInputModule` en el `EventSystem` de todas las escenas.
 * **Orientación de proyectiles con punta direccional:** El proyectil de viento del nuevo esbirro básico se desplazaba hacia el enemigo sin girar su sprite. Se añadió rotación física opcional (`rb.MoveRotation` en `FixedUpdate` más alineación inicial en `SetTarget`) con `rotationAngleOffset` configurable en el Inspector para adaptar cualquier ángulo base de sprite.
 * **Desincronización de `Panel_BottomHUD` en `Level_03`:** Al ampliar el Prefab `MainCanvas` a 5 ranuras de torre, los *overrides* locales de `TowerSelectorUI` en la escena `Level_03` impedían actualizar textos y colores hasta revertir el componente al estado del Prefab y verificar el catálogo de `BuildManager`.
+* **Desplazamiento de la barra de vida sobre los nuevos prefabs de enemigos:** Al crear las 6 variantes visuales nuevas, varios fotogramas de caminata conservaban el pivote por defecto en `Center` frente al sprite base, provocando que al reproducirse la animación en Play Mode el sprite subiera y la barra de vida quedara a media altura del torso. Se corrigió unificando el pivote de todos los fotogramas en `Bottom` desde el *Sprite Editor* y ajustando la altura del `Canvas` de vida.
+* **Proyectiles impactando en los pies de los enemigos:** Al unificar el pivote de todos los enemigos en `Bottom`, `target.position` correspondía a la base de los pies y los proyectiles volaban hacia el suelo. Se resolvió en `Projectile.cs` cacheando el `Collider2D` del objetivo una única vez en `SetTarget()` (sin llamadas a `GetComponent` en `FixedUpdate`) para dirigir la trayectoria y la rotación hacia `targetCollider.bounds.center`, respetando automáticamente el `Offset Y` y la escala de cada enemigo.
 
 ### Errores conocidos
 
@@ -568,6 +573,21 @@ Ningún error bloqueante conocido en la versión actual.
 * **Decisiones de diseño:**
   * Se reserva la creación de las animaciones de impacto del nuevo esbirro Básico (viento) y del esbirro Glacial para la fase de pulido visual y animaciones, manteniendo el foco en cerrar primero las mecánicas y unidades de la campaña.
   * Se mantiene visible el catálogo completo de 5 esbirros desde el Nivel 1 con candados visuales para conservar coherencia con `Panel_Abilities` y comunicar la progresión al jugador.
+
+### 2026-12-29
+
+* **Qué se ha hecho:**
+  * Auditoría y selección definitiva de sprites de tropas humanas procedentes de *16x16 Free NPC Pack* y *Enchanted Forest Characters* (Superdark) para diferenciar visualmente las tres fases de la campaña manteniendo la lectura de roles por silueta y color.
+  * Configuración de importación Pixel Art (`16 PPU`, `Point Filter`, sin compresión y pivote unificado en `Bottom`) y generación de 6 nuevos clips de caminata en bucle con sus respectivos `AnimatorController` en `Assets/_Project/Animations/Enemies/`.
+  * Creación de 6 nuevos prefabs de enemigos en `Assets/_Project/Prefabs/Enemies/` completando el plantel de 10 variantes: **Milicia rural** en `Level_01` (añadiendo `Enemy_Human_Tank_L1` como Herrero), **Ejército regular** en `Level_02` (`Enemy_Human_Basic_L2` Soldado de acero y `Enemy_Human_Fast_L2` Cazador encapuchado junto al `Enemy_Human_Tank` blindado) y **Guardia Real** en `Level_03` (`Enemy_Human_Basic_L3` Caballero de capa roja, `Enemy_Human_Fast_L3` Caballero ligero verde y `Enemy_Human_Tank_L3` Caballero gigante de capa roja, liderados por `Enemy_Human_Boss` con armadura dorada).
+  * Sustitución de los prefabs asignados en cada `EnemyGroup` del componente `WaveManager` en las escenas `Level_01`, `Level_02` y `Level_03`.
+  * Mejora en `Projectile.cs` para cachear el `Collider2D` del objetivo en `SetTarget()` y apuntar dinámicamente al centro del torso (`bounds.center`) en `FixedUpdate`, reajustando el `Offset Y` de los `CircleCollider2D` y la altura de las barras de vida en los prefabs de enemigos.
+* **Problemas surgidos:**
+  * En la primera prueba en Play Mode, la barra de vida aparecía en medio del sprite de los nuevos enemigos porque varios fotogramas de los spritesheets conservaban el pivote en `Center` en lugar de `Bottom`; se corrigió en el *Sprite Editor* y se reajustó el `Canvas` de vida.
+  * Al usar pivote `Bottom`, los proyectiles apuntaban a los pies (`target.position`); se resolvió apuntando al centro del `Collider2D` cacheado en `Projectile.cs` manteniendo cero asignaciones en `FixedUpdate`.
+* **Decisiones de diseño:**
+  * Se descartan los sprites con proporciones distintas al estándar del resto del plantel (personajes de cabeza sobredimensionada) y civiles sin perfil combatiente para preservar la coherencia visual.
+  * Se mantiene una identidad cromática y de silueta constante por rol en los tres niveles (tonos verdes para exploradores rápidos y mayor corpulencia/armadura para tanques), escalando el equipamiento de tela y cuero (Nivel 1) a acero (Nivel 2) y capas rojas con armadura dorada (Nivel 3).
 
 ### AAAA-MM-DD
 

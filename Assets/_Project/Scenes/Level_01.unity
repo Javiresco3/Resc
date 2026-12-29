@@ -19093,7 +19093,7 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: Oleada 3
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 00848eb7235657744a1f57c4980fedc1, type: 3}
       count: 2
       spawnInterval: 4
       delayBeforeGroup: 0
@@ -19111,7 +19111,7 @@ MonoBehaviour:
     estimatedDurationOverride: 0
   - waveName: Oleada 4
     enemyGroups:
-    - enemyPrefab: {fileID: 8605340769892146058, guid: 8aaa66dbac9126b41b0f2199b73989b6, type: 3}
+    - enemyPrefab: {fileID: 8605340769892146058, guid: 00848eb7235657744a1f57c4980fedc1, type: 3}
       count: 4
       spawnInterval: 3.5
       delayBeforeGroup: 0
@@ -37944,6 +37944,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5999484974083724677, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 6425660639937458110, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -38123,6 +38127,14 @@ PrefabInstance:
     - target: {fileID: 8684490591518737440, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8909832349774252161, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8909832349774252161, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -25
       objectReference: {fileID: 0}
     - target: {fileID: 8909894063535127306, guid: 3f14e49264bdf1944b99f4961a2cb9b9, type: 3}
       propertyPath: runeForgeManager
