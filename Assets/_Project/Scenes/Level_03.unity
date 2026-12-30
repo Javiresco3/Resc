@@ -3553,6 +3553,68 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &211612626
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0088
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2412
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 723557358616817904, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521349283185055952, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+      propertyPath: m_Name
+      value: PlacementIndicator
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+--- !u!212 &211612627 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 9192247008717712393, guid: 3c408b35cbe2da846921e5f1b41cb9ba, type: 3}
+  m_PrefabInstance: {fileID: 211612626}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &214950962
 GameObject:
   m_ObjectHideFlags: 0
@@ -7657,9 +7719,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   placementRadius: 0.4
-  placementIndicator: {fileID: 0}
-  validPlacementColor: {r: 0.2, g: 1, b: 0.2, a: 0.45}
-  invalidPlacementColor: {r: 1, g: 0.2, b: 0.2, a: 0.45}
+  placementIndicator: {fileID: 211612627}
+  validPlacementColor: {r: 0.2, g: 1, b: 0.2, a: 0.078431375}
+  invalidPlacementColor: {r: 1, g: 0.2, b: 0.2, a: 0.078431375}
   mainCamera: {fileID: 580893809}
   buildManager: {fileID: 1870765493}
   towerSelectionManager: {fileID: 34609127}
@@ -39559,6 +39621,7 @@ SceneRoots:
   - {fileID: 978440052}
   - {fileID: 1693427873}
   - {fileID: 429553539}
+  - {fileID: 211612626}
   - {fileID: 1036755748}
   - {fileID: 408056183}
   - {fileID: 34609128}

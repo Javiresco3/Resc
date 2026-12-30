@@ -362,10 +362,16 @@ El progreso de campaña (nivel máximo desbloqueado) persiste entre sesiones med
 * **Desincronización de `Panel_BottomHUD` en `Level_03`:** Al ampliar el Prefab `MainCanvas` a 5 ranuras de torre, los *overrides* locales de `TowerSelectorUI` en la escena `Level_03` impedían actualizar textos y colores hasta revertir el componente al estado del Prefab y verificar el catálogo de `BuildManager`.
 * **Desplazamiento de la barra de vida sobre los nuevos prefabs de enemigos:** Al crear las 6 variantes visuales nuevas, varios fotogramas de caminata conservaban el pivote por defecto en `Center` frente al sprite base, provocando que al reproducirse la animación en Play Mode el sprite subiera y la barra de vida quedara a media altura del torso. Se corrigió unificando el pivote de todos los fotogramas en `Bottom` desde el *Sprite Editor* y ajustando la altura del `Canvas` de vida.
 * **Proyectiles impactando en los pies de los enemigos:** Al unificar el pivote de todos los enemigos en `Bottom`, `target.position` correspondía a la base de los pies y los proyectiles volaban hacia el suelo. Se resolvió en `Projectile.cs` cacheando el `Collider2D` del objetivo una única vez en `SetTarget()` (sin llamadas a `GetComponent` en `FixedUpdate`) para dirigir la trayectoria y la rotación hacia `targetCollider.bounds.center`, respetando automáticamente el `Offset Y` y la escala de cada enemigo.
+* **Incoherencia visual entre el terreno de Pipoya y los sprites con contorno negro:** Al revisar `Level_01` decorado con *Free RPG Tileset* (Pipoya), su sombreado suave sin contornos contrastaba en exceso frente a los enemigos (*Superdark*) y defensas (*0x72*), incluso aplicando tintes de color. Se resolvió migrando el diseño de los escenarios a *16x16 Dungeon Tileset II* (0x72) con estética de ruinas y mazmorras, unificando trazo y paleta en toda la escena.
+* **Solapamiento entre enemigos, columnas de entrada/salida y muros inferiores:** Al colocar columnas flanqueando la entrada y salida de `Level_01`, los enemigos se dibujaban por encima de ellas y, al subir las columnas a `Gameplay` o cambiar su pivote a `Bottom`, atravesaban los muros situados justo debajo. Se solucionó estableciendo una jerarquía fija de `Order in Layer` en `Gameplay` (`2` para enemigos, `3` para las columnas frontales del pórtico y `4` para los tramos de muro inferiores).
+* **Ausencia y saturación excesiva del indicador de colocación en `Level_01`:** Tras rehacer el escenario se perdió la referencia `Placement Indicator` en `FreeBuildController`, impidiendo visualizar la cuadrícula válida/inválida. Se creó un nuevo objeto `PlacementIndicator` (`1x1`, `Sorting Layer: Gameplay`, `Order in Layer: 1`), se reasignó en el Inspector y se redujo la opacidad (*Alpha*) de `Valid Color` e `Invalid Color` para integrarlo sobre la piedra oscura.
 
 ### Errores conocidos
 
-Ningún error bloqueante conocido en la versión actual.
+### Errores conocidos
+
+* `Level_02` en curso de migración visual a `0x72` (pendiente de diferenciar visualmente el suelo de los caminos, recortar la esquina inferior derecha y añadir grietas, trampas y `BoxCollider2D` en `BlockedZone`), y `Level_03` pendiente de migrar.
+* Pendiente de aumentar la opacidad de `Panel_Lock` en `Panel_BottomHUD` para evitar que el texto `Bloq.` se solape con el nombre de las torres bloqueadas, y de actualizar textos del HUD/narrativa (`Txt_BuildHint` y `LevelIntroUI`) a la nueva ambientación de ruinas y criptas al concluir los tres mapas.
 
 ## 16. Diario de desarrollo
 
@@ -595,6 +601,24 @@ Ningún error bloqueante conocido en la versión actual.
   * Se descartan los sprites con proporciones distintas al estándar del resto del plantel (personajes de cabeza sobredimensionada) y civiles sin perfil combatiente para preservar la coherencia visual.
   * Se mantiene una identidad cromática y de silueta constante por rol en los tres niveles (tonos verdes para exploradores rápidos y mayor corpulencia/armadura para tanques), escalando el equipamiento de tela y cuero (Nivel 1) a acero (Nivel 2) y capas rojas con armadura dorada (Nivel 3).
   * Se mantiene el montaje de decoración por objetos individuales con *Grid Snapping* (`1x1`), separados en elementos puramente visuales sin colisión (`Default`) y obstáculos sólidos en capa `BlockedZone`, para conservar coherencia con el resto del escenario sin rehacer los mapas sobre `Tilemaps`.
+
+### 2026-12-30
+
+* **Qué se ha hecho:**
+  * Corrección de los problemas visuales de interfaz detectados en la sesión anterior: aumento de contraste de `Txt_Wave` (azul claro legible sobre el cartel oscuro) y recuperación de los textos en los botones intermedios (`Rapido` y `Fuerte`) de `Panel_BottomHUD`.
+  * Rediseño completo y cierre decorativo de `Level_01` utilizando `16x16 Dungeon Tileset II` (0x72): suelo construible en losas lisas, camino en contraste marrón oscuro, muros perimetrales y zonas vacías encuadrando el HUD, fuentes de agua azul como punto focal y obstáculos sólidos con `BoxCollider2D` en `BlockedZone` (columnas, trampas de cuatro agujeros, hoyos y grietas grandes).
+  * Reubicación del Monolito fuera del borde derecho de `Level_01` para representar la fuga de los invasores hacia el interior del santuario en lugar de desaparecer en mitad de la sala.
+  * Ajuste del orden de renderizado en las columnas frontales de entrada y salida (`Gameplay` con `Order in Layer` `3` en columnas y `4` en muros inferiores) para permitir el paso de tropas tras los pilares sin atravesar muros.
+  * Restauración del objeto `PlacementIndicator` en `FreeBuildController` (`Gameplay`, `Order in Layer: 1`) y suavizado de la opacidad (*Alpha*) de los colores verde y rojo sobre piedra oscura.
+  * Primera pasada estructural de `Level_02` en estilo cripta con `0x72`: silueta recortada de muros y vacíos en torno al HUD, bloques interiores de ladrillo, hoyo central, columnas y desagües de veneno verde (`wall_goo`) para diferenciar la ambientación respecto al Nivel 1.
+* **Problemas surgidos:**
+  * El contraste estilístico entre el sombreado suave sin bordes de Pipoya y el contorno negro duro de Superdark/0x72 resultaba demasiado acusado incluso tras probar tintes de color; se descartó Pipoya en favor de `0x72`.
+  * Las columnas de entrada y salida quedaban por debajo de los enemigos y, al subirlas de capa, se dibujaban por encima de los muros inferiores; se resolvió escalonando `Order in Layer` (`2 -> 3 -> 4`) dentro de `Gameplay`.
+  * Al rehacer el suelo de `Level_01` desapareció la referencia `Placement Indicator` de `FreeBuildController`, y al restaurarlo los tonos verde/rojo resultaban demasiado intensos; se reasignó y se bajó el *Alpha* en el Inspector.
+* **Decisiones de diseño:**
+  * Se adopta `16x16 Dungeon Tileset II` (0x72) para toda la campaña, reorientando la ambientación de pradera abierta a **ruinas, criptas y santuario oscuro**, diferenciando los tres niveles mediante arquitectura y elementos temáticos (agua azul en Nivel 1 $\rightarrow$ veneno verde en Nivel 2 $\rightarrow$ lava roja en Nivel 3).
+  * Se mantiene íntegro el plantel de 10 prefabs humanos ya montado integrándolo en la narrativa de mazmorra: milicia local explorando la entrada de las ruinas (Nivel 1), ejército regular bajando a las criptas (Nivel 2) y Guardia Real asaltando el santuario final (Nivel 3).
+  * Se utilizan grietas grandes, hoyos, trampas de cuatro agujeros y columnas en `BlockedZone` sobre losas lisas para restringir zonas de invocación sin saturar el escenario con exceso de mobiliario.
 
 ### AAAA-MM-DD
 
